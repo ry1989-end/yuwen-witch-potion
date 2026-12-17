@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="女巫的毒药" />
+  <meta name="theme-color" content="#faf4ea" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <title>语文复习 · 女巫的毒药（统编版2026秋·五年级上册）</title>
+  <style>:root {
+  --bg-top: #faf4ea;
+  --bg-bottom: #f1e9f7;
+  --surface: #ffffff;
+  --surface-soft: #faf7fc;
+  --ink: #261e35;
+  --ink-muted: #665b7a;
+  --primary: #6c47ff;
+  --primary-dark: #522fd8;
+  --primary-soft: #efeaff;
+  --accent: #f59e0b;
+  --accent-soft: #fef3c7;
+  --sweet: #059669;
+  --sweet-soft: #d1fae5;
+  --poison: #e11d48;
+  --poison-soft: #ffe4e6;
+  --safe-miss: #ea580c;
+  --safe-miss-soft: #ffedd5;
+  --border: #e6def0;
+  --shadow: 0 12px 32px rgba(55, 36, 99, 0.09);
+  --shadow-sm: 0 4px 12px rgba(55, 36, 99, 0.06);
+  --radius: 22px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at 10% 8%, #fffaf0 0%, transparent 45%),
+              radial-gradient(circle at 90% 14%, #efe4ff 0%, transparent 42%),
+              linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior-y: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+}
+
+button:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+
+.em-dot {
+  color: var(--primary-dark);
+  font-weight: 900;
+  text-emphasis: dot;
+  text-emphasis-position: under right;
+  -webkit-text-emphasis: dot;
+  -webkit-text-emphasis-position: under;
+  padding: 0 1px;
+}
+
+.app-shell {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: calc(18px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) calc(44px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--border);
+  padding: 8px 16px;
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.brand-pill .tag {
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--border);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.icon-btn:hover { transform: translateY(-1px); border-color: #c7b5f5; }
+.icon-btn.active { background: var(--primary-soft); color: var(--primary-dark); border-color: #b79eff; }
+
+.view { display: none; animation: fadeIn 0.22s ease; }
+.view.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #7c5cff 0%, #5b37f0 100%);
+  color: #fff;
+  font-weight: 800;
+  font-size: 19px;
+  padding: 16px 38px;
+  border-radius: 999px;
+  box-shadow: 0 10px 24px rgba(108, 71, 255, 0.28);
+}
+
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(108, 71, 255, 0.35); }
+.btn-primary:active { transform: translateY(0); }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 16px;
+  padding: 12px 24px;
+  border-radius: 999px;
+}
+
+.btn-secondary:hover { border-color: var(--primary); color: var(--primary-dark); }
+
+.btn-warm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #fb923c 0%, #ea580c 100%);
+  color: #fff;
+  font-weight: 800;
+  font-size: 17px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgba(234, 88, 12, 0.28);
+}
+
+.btn-warm:hover { transform: translateY(-2px); }
+
+/* Start View */
+.hero-card {
+  text-align: center;
+  padding: 44px 28px 38px;
+  background: linear-gradient(180deg, #ffffff 0%, #faf6ff 100%);
+}
+
+.hero-potions {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.hero-potion-float { animation: floatY 3.2s ease-in-out infinite; }
+.hero-potion-float:nth-child(2) { animation-delay: 0.45s; }
+.hero-potion-float:nth-child(3) { animation-delay: 0.9s; }
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+.hero-title {
+  font-size: clamp(30px, 4.5vw, 44px);
+  font-weight: 900;
+  margin: 0 0 10px;
+  color: #251a3d;
+}
+
+.hero-sub {
+  font-size: 17px;
+  color: var(--ink-muted);
+  margin: 0 auto 26px;
+  max-width: 580px;
+  line-height: 1.7;
+}
+
+.hero-cta-row {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.rules-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.rule-chip {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.rule-chip .em { font-size: 22px; line-height: 1; }
+.rule-chip strong { display: block; font-size: 14px; margin-bottom: 3px; }
+.rule-chip span { font-size: 13px; color: var(--ink-muted); line-height: 1.5; }
+
+/* Setup View */
+.setup-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+
+.section-label {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink-muted);
+  letter-spacing: 0.5px;
+  margin: 0 0 12px;
+}
+
+.option-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+.pill-choice {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  background: var(--surface-soft);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.pill-choice.selected {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary-dark);
+}
+
+.toggle-bar { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 4px; }
+
+.toggle-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  padding: 8px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.toggle-item input { width: 17px; height: 17px; accent-color: var(--primary); cursor: pointer; }
+
+.unit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+  gap: 12px;
+}
+
+.unit-card {
+  text-align: left;
+  padding: 15px 16px;
+  border-radius: 18px;
+  border: 2px solid var(--border);
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.unit-card:hover { border-color: #bfb0f8; transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+.unit-card.selected {
+  border-color: var(--primary);
+  background: linear-gradient(180deg, #f6f3ff 0%, #ffffff 100%);
+  box-shadow: 0 8px 20px rgba(108, 71, 255, 0.14);
+}
+
+.unit-card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+.unit-badge {
+  font-size: 12px;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+
+.unit-badge.special { background: var(--accent-soft); color: #b45309; }
+.unit-badge.wrong { background: var(--poison-soft); color: var(--poison); }
+
+.unit-title { font-size: 16px; font-weight: 800; color: var(--ink); }
+.unit-lessons { font-size: 12.5px; color: var(--ink-muted); line-height: 1.5; }
+.unit-meta { font-size: 12px; color: var(--ink-muted); margin-top: 2px; display: flex; justify-content: space-between; }
+
+.mini-bar { height: 6px; background: #efeaf7; border-radius: 999px; overflow: hidden; margin-top: 4px; }
+.mini-bar > span { display: block; height: 100%; background: linear-gradient(90deg, #7c5cff, #10b981); border-radius: 999px; }
+
+/* Game Board */
+.hud-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 14px 20px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.players-hud { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+.player-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  background: var(--surface-soft);
+}
+
+.player-chip.turn { border-color: var(--primary); background: var(--primary-soft); }
+.player-name { font-weight: 800; font-size: 15px; }
+.hearts { display: inline-flex; gap: 3px; font-size: 18px; }
+.heart-lost { opacity: 0.22; filter: grayscale(1); }
+
+.hud-stats { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; color: var(--ink-muted); flex-wrap: wrap; }
+.hud-pill { background: var(--surface-soft); border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; color: var(--ink); }
+
+.shelf-card {
+  background: linear-gradient(180deg, #fffdf9 0%, #f6effb 100%);
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  padding: 26px 24px 30px;
+  box-shadow: var(--shadow);
+}
+
+.shelf-hint { text-align: center; font-size: 16px; font-weight: 700; color: var(--ink-muted); margin: 0 0 22px; }
+
+.potion-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+.potion-grid.count-6 { grid-template-columns: repeat(3, 1fr); max-width: 680px; margin: 0 auto; }
+
+.potion-slot {
+  background: #ffffff;
+  border: 2px solid #ebe2f6;
+  border-radius: 22px;
+  padding: 18px 10px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  box-shadow: 0 6px 16px rgba(55, 36, 99, 0.06);
+}
+
+.potion-slot:not(:disabled):hover {
+  transform: translateY(-6px) scale(1.02);
+  border-color: var(--primary);
+  box-shadow: 0 14px 26px rgba(108, 71, 255, 0.18);
+}
+
+.potion-slot:disabled { cursor: default; }
+.potion-slot.opened-sweet { background: #f0fdf8; border-color: #a7f3d0; }
+.potion-slot.opened-detox { background: linear-gradient(180deg, #ecfdf5 0%, #fef9c3 100%); border-color: #34d399; }
+.potion-slot.opened-safe { background: #fff7ed; border-color: #fed7aa; }
+.potion-slot.opened-poison { background: #fff1f2; border-color: #fecdd3; }
+
+.potion-num {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #f3eefc;
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.potion-svg { width: 78px; height: 92px; display: block; }
+.potion-label { font-size: 13px; font-weight: 700; color: var(--ink-muted); text-align: center; min-height: 18px; }
+
+/* Quiz Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(29, 20, 48, 0.56);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 100;
+}
+
+.modal-backdrop.open { display: flex; }
+
+.quiz-modal {
+  background: #ffffff;
+  border-radius: 28px;
+  width: 100%;
+  max-width: 720px;
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 26px 28px 28px;
+  box-shadow: 0 24px 60px rgba(24, 14, 46, 0.30);
+  animation: popIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.95) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.quiz-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+.quiz-tags { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+.tag-chip {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+
+.tag-chip.type { background: #f3f0f9; color: var(--ink-muted); }
+
+.tts-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  font-size: 14px;
+  font-weight: 700;
+}
+.tts-btn:hover { background: #dbeafe; }
+
+.timer-wrap { height: 7px; background: #f1ebf8; border-radius: 999px; overflow: hidden; margin-bottom: 16px; }
+.timer-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #34d399, #fbbf24); border-radius: 999px; transition: width 0.25s linear; }
+
+.quiz-question {
+  font-size: clamp(20px, 2.4vw, 23px);
+  font-weight: 800;
+  line-height: 1.6;
+  margin: 0 0 20px;
+  color: #1f1633;
+}
+
+.options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.options-grid.single-col { grid-template-columns: 1fr; }
+
+.opt-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  padding: 15px 18px;
+  border-radius: 18px;
+  border: 2px solid var(--border);
+  background: var(--surface-soft);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--ink);
+  min-height: 66px;
+}
+
+.opt-btn:not(:disabled):hover { border-color: var(--primary); background: #f5f1ff; transform: translateY(-2px); }
+
+.opt-key {
+  flex: 0 0 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid #d9cef0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--primary-dark);
+}
+
+.opt-btn.correct { background: var(--sweet-soft); border-color: var(--sweet); color: #065f46; }
+.opt-btn.correct .opt-key { background: var(--sweet); color: #fff; border-color: var(--sweet); }
+.opt-btn.wrong { background: var(--poison-soft); border-color: var(--poison); color: #9f1239; }
+.opt-btn.wrong .opt-key { background: var(--poison); color: #fff; border-color: var(--poison); }
+
+.feedback-box { margin-top: 18px; padding: 16px 18px; border-radius: 18px; display: none; border: 2px solid transparent; }
+.feedback-box.show { display: block; animation: fadeIn 0.2s ease; }
+.feedback-box.sweet { background: #ecfdf5; border-color: #6ee7b7; }
+.feedback-box.detox { background: linear-gradient(135deg, #ecfdf5 0%, #fef9c3 100%); border-color: #34d399; }
+.feedback-box.safe { background: #fff7ed; border-color: #fdba74; }
+.feedback-box.poison { background: #fff1f2; border-color: #fda4af; }
+
+.fb-title { font-size: 18px; font-weight: 900; margin: 0 0 6px; }
+.fb-exp { font-size: 15px; line-height: 1.65; color: #312546; margin: 0 0 12px; }
+.fb-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+
+/* Summary & Parent Dashboard */
+.summary-card { text-align: center; padding: 34px 28px; }
+.summary-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 22px auto 26px; max-width: 640px; }
+.stat-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 18px; padding: 18px 12px; }
+.stat-num { font-size: 32px; font-weight: 900; color: var(--primary-dark); }
+.stat-lbl { font-size: 13px; font-weight: 700; color: var(--ink-muted); margin-top: 4px; }
+
+.review-list { text-align: left; margin: 18px 0 24px; display: flex; flex-direction: column; gap: 10px; }
+.review-item { background: #fff9fa; border: 1px solid #fecdd3; border-radius: 16px; padding: 14px 16px; }
+
+.parent-tabs { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+
+.chat-card {
+  background: linear-gradient(135deg, #fffaf0 0%, #fff1f2 100%);
+  border: 2px solid #fed7aa;
+  border-radius: 22px;
+  padding: 22px;
+  margin-bottom: 20px;
+}
+
+.chat-item { background: #ffffff; border: 1px solid #f3dfd2; border-radius: 16px; padding: 15px 17px; margin-top: 12px; }
+.chat-item-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+.chat-q { font-weight: 800; font-size: 16px; margin: 4px 0 6px; line-height: 1.5; }
+.chat-ans-row { font-size: 14px; margin-bottom: 6px; display: flex; gap: 14px; flex-wrap: wrap; }
+.chat-wrong { color: var(--poison); font-weight: 700; }
+.chat-right { color: #047857; font-weight: 800; }
+.chat-tip { font-size: 14px; color: var(--ink-muted); line-height: 1.6; }
+
+.weak-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.weak-pill { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; font-size: 13px; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
+
+.import-textarea {
+  width: 100%;
+  min-height: 190px;
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  padding: 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  color: var(--ink);
+  resize: vertical;
+}
+
+.kbd-hint { font-size: 12.5px; color: var(--ink-muted); text-align: center; margin-top: 14px; }
+
+@media (max-width: 760px) {
+  .rules-strip, .summary-stats { grid-template-columns: 1fr; }
+  .potion-grid, .potion-grid.count-6 { grid-template-columns: repeat(2, 1fr); }
+  .options-grid { grid-template-columns: 1fr; }
+  .quiz-modal { padding: 20px; }
+}
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-pill" id="btnHomeBrand" style="cursor:pointer;" title="返回首页">
+        <span>🧪 女巫的毒药</span>
+        <span class="tag">统编版2026秋 · 五上语文</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="btnSoundToggle" type="button">🔊 音效：开</button>
+        <button class="icon-btn" id="btnParentTop" type="button">👨‍👩‍👧 家长看板</button>
+        <button class="icon-btn" id="btnSetupTop" type="button" style="display:none;">⚙️ 选单元</button>
+      </div>
+    </header>
+
+    <!-- 1. 开始页 -->
+    <section id="viewStart" class="view active">
+      <div class="card hero-card">
+        <div class="hero-potions" id="heroPotions" aria-hidden="true"></div>
+        <h1 class="hero-title">语文复习 · 女巫的毒药</h1>
+        <p class="hero-sub">
+          十瓶彩色药水摆在桌上，藏着三瓶神秘毒药。<br />
+          点一瓶、答一题——每天十分钟，轻松刷完五年级上册八个单元！
+        </p>
+        <div class="hero-cta-row">
+          <button class="btn-primary" id="btnStartMain" type="button">✨ 开始选单元开局</button>
+          <button class="btn-secondary" id="btnStartParent" type="button">📋 打开家长看板</button>
+        </div>
+        <div class="rules-strip">
+          <div class="rule-chip">
+            <span class="em">🍬</span>
+            <div>
+              <strong>答对就是甜药水</strong>
+              <span>就算正好点到毒药，答对了也算成功解毒，还能回 1 滴血！</span>
+            </div>
+          </div>
+          <div class="rule-chip">
+            <span class="em">🛡️</span>
+            <div>
+              <strong>答错也别怕</strong>
+              <span>只有答错且正好踩中毒瓶才掉血；血掉光也不淘汰，答对就回血。</span>
+            </div>
+          </div>
+          <div class="rule-chip">
+            <span class="em">⌨️</span>
+            <div>
+              <strong>鼠标键盘都能选</strong>
+              <span>键盘按 1 / 2 / 3 / 4 直接选答案，回车下一题，支持语音朗读。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 设置页 -->
+    <section id="viewSetup" class="view">
+      <div class="card setup-grid">
+        <div>
+          <p class="section-label">第一步：几个人玩？</p>
+          <div class="option-row" id="playerChoices">
+            <button class="pill-choice selected" data-players="1" type="button">🧙‍♀️ 1人独自闯关</button>
+            <button class="pill-choice" data-players="2" type="button">👨‍👧 2人亲子PK轮流点瓶</button>
+          </div>
+        </div>
+
+        <div>
+          <p class="section-label">第二步：这一局摆几瓶药水？</p>
+          <div class="option-row" id="bottleChoices">
+            <button class="pill-choice selected" data-bottles="10" data-poisons="3" type="button">🧪 标准局：10瓶药水（3瓶毒）</button>
+            <button class="pill-choice" data-bottles="6" data-poisons="2" type="button">⚡ 轻量局：6瓶药水（2瓶毒）</button>
+          </div>
+          <div class="toggle-bar" style="margin-top:12px;">
+            <label class="toggle-item">
+              <input type="checkbox" id="chkTimer" checked />
+              <span>⏳ 显示柔和倒计时（25秒，超时不扣血）</span>
+            </label>
+            <label class="toggle-item">
+              <input type="checkbox" id="chkAutoTts" />
+              <span>🔊 自动朗读题干（字音题自动静音防剧透）</span>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <p class="section-label">第三步：选择复习单元（已做对的题优先不再重复，全册 160 题）</p>
+          <div class="unit-grid" id="unitGrid"></div>
+        </div>
+
+        <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap; padding-top:6px;">
+          <button class="btn-primary" id="btnLaunchGame" type="button">🧪 摆好药水台，开玩！</button>
+          <button class="btn-secondary" id="btnBackHome" type="button">返回首页</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 药水台游戏页 -->
+    <section id="viewGame" class="view">
+      <div class="hud-bar">
+        <div class="players-hud" id="playersHud"></div>
+        <div class="hud-stats">
+          <span class="hud-pill" id="hudUnit">第一单元</span>
+          <span class="hud-pill" id="hudProgress">进度 0/10</span>
+          <span class="hud-pill" id="hudDetox">解毒 0 瓶</span>
+          <button class="icon-btn" id="btnQuitRound" type="button">换单元</button>
+        </div>
+      </div>
+
+      <div class="shelf-card">
+        <p class="shelf-hint" id="shelfHint">点一瓶你喜欢的药水吧！</p>
+        <div class="potion-grid" id="potionGrid"></div>
+        <p class="kbd-hint">小贴士：答题时可按键盘 <strong>1 / 2 / 3 / 4</strong> 快速选择，按 <strong>Enter</strong> 继续下一瓶</p>
+      </div>
+    </section>
+
+    <!-- 4. 本局结算页 -->
+    <section id="viewSummary" class="view">
+      <div class="card summary-card">
+        <div style="font-size:48px; margin-bottom:6px;">🎉</div>
+        <h2 style="margin:0 0 8px; font-size:28px;" id="summaryHeading">这一局玩完啦！</h2>
+        <p style="margin:0; color:var(--ink-muted); font-size:15px;" id="summarySub">不打分、不排名，每一道错题都是帮你变强的宝贝。</p>
+
+        <div class="summary-stats">
+          <div class="stat-box">
+            <div class="stat-num" id="sumCorrect">0</div>
+            <div class="stat-lbl">本局答对题数</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="sumDetox">0</div>
+            <div class="stat-lbl">成功解毒瓶数</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="sumWrong">0</div>
+            <div class="stat-lbl">记入小本本错题</div>
+          </div>
+        </div>
+
+        <div id="summaryWrongWrap" style="display:none;">
+          <p class="section-label" style="text-align:left;">本局需要瞄一眼的小本本：</p>
+          <div class="review-list" id="summaryWrongList"></div>
+        </div>
+
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:16px;">
+          <button class="btn-warm" id="btnRetryWrong" type="button" style="display:none;">🧪 只考错题再来一局</button>
+          <button class="btn-primary" id="btnNextRound" type="button">✨ 同单元再来一局</button>
+          <button class="btn-secondary" id="btnSummaryParent" type="button">📋 去家长看板聊聊</button>
+          <button class="btn-secondary" id="btnSummarySetup" type="button">切换单元</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 家长看板 -->
+    <section id="viewParent" class="view">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:16px;">
+          <div>
+            <h2 style="margin:0 0 4px; font-size:24px;">👨‍👩‍👧 家长看板</h2>
+            <p style="margin:0; font-size:14px; color:var(--ink-muted);">不看分数、不卷排名，精准盯住还没记牢的那几题。</p>
+          </div>
+          <button class="btn-secondary" id="btnCloseParent" type="button">返回游戏</button>
+        </div>
+
+        <div class="parent-tabs">
+          <button class="pill-choice selected" data-ptab="chat" type="button">💬 今晚就聊这 3 题</button>
+          <button class="pill-choice" data-ptab="progress" type="button">📊 八单元进度与薄弱项</button>
+          <button class="pill-choice" data-ptab="import" type="button">📥 用期末卷子扩充题库</button>
+        </div>
+
+        <div id="ptabChat"></div>
+        <div id="ptabProgress" style="display:none;"></div>
+        <div id="ptabImport" style="display:none;">
+          <p style="margin:0 0 10px; font-size:14px; line-height:1.6; color:var(--ink-muted);">
+            孩子每次考完单元卷或模拟卷，把错题拍给 AI 整理成下方 JSON 格式粘贴进来，点击导入即可永久追加到本机题库（刷新不丢失）。
+          </p>
+          <textarea class="import-textarea" id="importJsonBox" placeholder='[
+  {
+    "unit": "u1",
+    "type": "字形",
+    "point": "期末卷错题",
+    "q": "“母亲把花生做成好几样食品，还 fēn fù 大家坐下。”括号里应写？",
+    "opts": ["吩咐", "纷付", "分咐", "吩付"],
+    "ans": 0,
+    "exp": "“吩咐”是用嘴嘱咐，两个字都是口字旁。"
+  }
+]'></textarea>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; align-items:center;">
+            <button class="btn-primary" id="btnDoImport" type="button" style="font-size:15px; padding:11px 24px;">➕ 导入追加到题库</button>
+            <button class="btn-secondary" id="btnExportProgress" type="button" style="font-size:14px; padding:10px 18px;">📤 导出学习记录</button>
+            <button class="btn-secondary" id="btnImportProgress" type="button" style="font-size:14px; padding:10px 18px;">📂 恢复学习记录</button>
+            <input type="file" id="fileImportProgress" accept=".json,application/json" style="display:none;" />
+            <button class="btn-secondary" id="btnResetProgress" type="button" style="font-size:14px; padding:10px 18px; color:var(--poison);">🗑️ 清空答题进度</button>
+            <span id="importMsg" style="font-size:14px; font-weight:700;"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 答题弹窗 -->
+  <div class="modal-backdrop" id="quizModal" role="dialog" aria-modal="true">
+    <div class="quiz-modal">
+      <div class="quiz-top">
+        <div class="quiz-tags">
+          <span class="tag-chip" id="qBottleTag">第 1 瓶药水</span>
+          <span class="tag-chip type" id="qTypeTag">字音</span>
+          <span class="tag-chip type" id="qPointTag">U1-1</span>
+        </div>
+        <button class="tts-btn" id="btnReadQ" type="button">🔊 读给我听</button>
+      </div>
+      <div class="timer-wrap" id="timerWrap"><div class="timer-fill" id="timerFill"></div></div>
+      <p class="quiz-question" id="qStem"></p>
+      <div class="options-grid" id="qOptions"></div>
+
+      <div class="feedback-box" id="feedbackBox">
+        <p class="fb-title" id="fbTitle"></p>
+        <p class="fb-exp" id="fbExp"></p>
+        <div class="fb-actions">
+          <button class="tts-btn" id="btnReadExp" type="button">🔊 听解析</button>
+          <button class="btn-primary" id="btnNextBottle" type="button" style="font-size:16px; padding:11px 28px;">继续下一瓶 (Enter)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__BUILT_IN_QUESTIONS__ = [{"id":"u1-01","unit":"u1","type":"字音","point":"U1-1 易错字音（桂花雨/落花生/珍珠鸟）","q":"下列加点字的读音完全正确的一项是？","opts":["【榨】油（zhà） 【浸】在（jìn）","【榨】油（zhǎ） 【浸】在（jìn）","【榨】油（zhà） 【浸】在（qìn）","【榨】油（zà） 【浸】在（jīn）"],"ans":0,"exp":"“榨油”读 zhà（翘舌四声），“浸在”读 jìn（前鼻音四声），不要误读为 qìn。","noTtsQ":true},{"id":"u1-02","unit":"u1","type":"字音","point":"U1-1 易错字音（珍珠鸟）","q":"课文写小珍珠鸟银灰色的眼【睑】盖住【眸】子，小红嘴还【咂】咂嘴。加点字读音依次是？","opts":["liǎn、móu、zā","jiǎn、móu、zā","jiǎn、mǒu、zhā","liǎn、mú、zā"],"ans":1,"exp":"眼睑（jiǎn，不读 liǎn）、眸子（móu，二声）、咂嘴（zā，平舌一声）。","noTtsQ":true},{"id":"u1-03","unit":"u1","type":"字音","point":"U1-1 多音字辨析（便/待）","q":"下列词语中，“便”字的读音与“价钱便宜”的“便”相同的一项是？","opts":["方便","轻便","大腹便便","随随便便"],"ans":2,"exp":"“便宜”和“大腹便便”中的“便”都读 pián；其余三项均读 biàn。","noTtsQ":true},{"id":"u1-04","unit":"u1","type":"字音","point":"U1-1 易错字音（日积月累成语）","q":"语文园地一“日积月累”中，加点字读音有误的一项是？","opts":["凤毛【麟】角（lín）","【黔】驴技穷（qián）","狼【狈】为奸（bèi）","抱头鼠【窜】（chuàn）"],"ans":3,"exp":"“抱头鼠窜”的“窜”是平舌音 cuàn，不要误读成翘舌音 chuàn。","noTtsQ":true},{"id":"u1-05","unit":"u1","type":"字形","point":"U1-2 易错字形（落花生）","q":"母亲把花生做成了好几样食品，还（fēn fu）就在后园的茅亭里过这个节。括号里写法正确的是？","opts":["吩咐","纷付","分咐","吩付"],"ans":0,"exp":"“吩咐”（fēn fu）是用嘴嘱咐别人，所以两个字都是口字旁。","noTtsQ":false},{"id":"u1-06","unit":"u1","type":"字形","point":"U1-2 易错字形（第一单元词语）","q":"下列第一单元的词语中，书写完全没有错别字的一项是？","opts":["懂的  糕饼  茶叶","懂得  糕饼  浸泡","缠绕  罗筐  盛开","兰花  体面  爱幕"],"ans":1,"exp":"A 应为“懂得”，C 应为“箩筐”（竹字头），D 应为“爱慕”（底部是心字底变形“⺗”）。","noTtsQ":false},{"id":"u1-07","unit":"u1","type":"字形","point":"U1-2 易错字形（茅亭/箩筐/浸泡/榨油）","q":"下列第一单元的词语中，有错别字的一项是？","opts":["茅亭","箩筐","浸炮","榨油"],"ans":2,"exp":"“浸泡”指泡在液体里，所以“泡”是三点水，不是火字旁的“炮”。","noTtsQ":false},{"id":"u1-08","unit":"u1","type":"字形","point":"U1-2 易错字形（动物成语）","q":"下列第一单元“日积月累”成语中，字形完全正确的一项是？","opts":["鹤立鸡裙","如虎天翼","鼠目寸关","狡兔三窟"],"ans":3,"exp":"A 应为“鹤立鸡群”，B 应为“如虎添翼”，C 应为“鼠目寸光”；只有“狡兔三窟”全对。","noTtsQ":false},{"id":"u1-09","unit":"u1","type":"日积月累","point":"U1-3 动物成语褒贬分类","q":"2026新版语文园地一“日积月累”收录了16个含动物的成语，下列全属于褒义词的一组是？","opts":["卧虎藏龙  如虎添翼  鹤立鸡群","龙马精神  如鱼得水  呆若木鸡","一马当先  凤毛麟角  狡兔三窟","龙飞凤舞  如鱼得水  虾兵蟹将"],"ans":0,"exp":"卧虎藏龙、如虎添翼、鹤立鸡群都是褒义词；呆若木鸡、狡兔三窟、虾兵蟹将偏贬义。","noTtsQ":false},{"id":"u1-10","unit":"u1","type":"日积月累","point":"U1-3 动物成语含义运用","q":"形容人目光短浅、只看眼前不顾长远，应选第一单元日积月累中的哪个成语？","opts":["黔驴技穷","鼠目寸光","狼狈为奸","抱头鼠窜"],"ans":1,"exp":"鼠目寸光比喻眼光短浅；黔驴技穷指本领用尽，抱头鼠窜形容狼狈逃跑。","noTtsQ":false},{"id":"u1-11","unit":"u1","type":"日积月累","point":"U1-3 动物成语含义运用","q":"“这支球队本来就很强，新队长加入后更是____。”横线处最恰当的成语是？","opts":["狼狈为奸","凤毛麟角","如虎添翼","呆若木鸡"],"ans":2,"exp":"如虎添翼比喻强有力的人得到帮助变得更加强有力，非常贴合语境。","noTtsQ":false},{"id":"u1-12","unit":"u1","type":"日积月累","point":"U1-3 动物成语语境辨析","q":"下列句子中，加点成语使用不恰当的一项是？","opts":["爷爷虽已七十岁，却依然【龙马精神】。","发令枪响后，她【一马当先】冲在最前面。","他书法写得【龙飞凤舞】，气势十足。","联欢会上，大家高兴得【呆若木鸡】。"],"ans":3,"exp":"呆若木鸡形容因惊恐或惊讶而发愣的样子，不能用来形容“高兴”。","noTtsQ":false},{"id":"u1-13","unit":"u1","type":"课文要点","point":"U1-4 《桂花雨》作者与情感","q":"《桂花雨》中，母亲常说：“这里的桂花再香，也比不上家乡院子里的桂花。”这句话表达了母亲怎样的感情？","opts":["深深的思乡之情","嫌弃杭州桂花不香","想回家多做桂花糕","不喜欢住在杭州城"],"ans":0,"exp":"杭州满觉陇的桂花其实更香，母亲这样说是因为家乡的桂花寄托着她对故乡的思念。","noTtsQ":false},{"id":"u1-14","unit":"u1","type":"课文要点","point":"U1-4 《落花生》借物喻人","q":"许地山在《落花生》中借花生阐明了一个重要的人生道理，这句话是？","opts":["花生的味道很美，而且价钱很便宜。","人要做有用的人，不要做只讲体面，而对别人没有好处的人。","桃子、石榴、苹果挂在枝头，让人一见就生爱慕之心。","花生虽然不好看，可是很有用，所以大家都要种花生。"],"ans":1,"exp":"《落花生》的核心主旨就是借花生朴实无华、默默奉献的特点，告诫我们要做对别人有用的人。","noTtsQ":false},{"id":"u1-15","unit":"u1","type":"课文要点","point":"U1-4 《落花生》详略得当","q":"《落花生》一文围绕花生写了“种花生、收花生、尝花生、议花生”，其中写得最详细的部分是？","opts":["种花生","收花生","议花生","尝花生"],"ans":2,"exp":"课文重点在“议花生”，通过一家人的对话引出做人的道理，体现了详略得当的写法。","noTtsQ":false},{"id":"u1-16","unit":"u1","type":"课文要点","point":"U1-4 《珍珠鸟》中心句","q":"冯骥才在《珍珠鸟》结尾写下了一句点明全文主旨的感受，这句是？","opts":["珍珠鸟是一种怕人的小鸟。","我决不掀开叶片往里看。","它好肥，整个身子好像一个蓬松的球儿。","信赖，往往创造出美好的境界。"],"ans":3,"exp":"小珍珠鸟从怕人到趴在作者肩头睡着，印证了“信赖，往往创造出美好的境界”。","noTtsQ":false},{"id":"u1-17","unit":"u1","type":"课文要点","point":"U1-4 单元语文要素（借物抒情）","q":"第一单元的三篇课文《桂花雨》《落花生》《珍珠鸟》在写法上的共同点是？","opts":["借助具体事物抒发感情","用列数字方法介绍事物","按照四季顺序描写景色","通过民间传说表达愿望"],"ans":0,"exp":"第一单元语文要素是“初步了解课文借助具体事物抒发感情的方法”。","noTtsQ":false},{"id":"u1-18","unit":"u1","type":"词句运用","point":"U1-5 一词多义（体面/开辟/姿态）","q":"“不要做只讲体面，而对别人没有好处的人。”句中“体面”的意思是？","opts":["光荣、光彩","好看、有气派","身体很强壮","衣服很干净"],"ans":1,"exp":"“体面”一词多义：在这里指外表好看、有气派；在“这份工作很体面”中才指光荣光彩。","noTtsQ":false},{"id":"u1-19","unit":"u1","type":"词句运用","point":"U1-5 词语辨析（开辟）","q":"下列句子中，“开辟”的意思与“让它荒着怪可惜的，你们那么爱吃花生，就开辟出来种花生吧”相同的是？","opts":["我国成功开辟了一条新的空中航线。","这场改革为学校开辟了全新的发展道路。","叔叔在院子后面开辟了一块小菜园。","科学家开辟了人工智能研究的新领域。"],"ans":2,"exp":"课文里的“开辟”指把荒地开垦出来用于耕种；只有 C 项也是开垦土地的意思。","noTtsQ":false},{"id":"u1-20","unit":"u1","type":"词句运用","point":"U1-5 对比写法的表达效果","q":"《落花生》把花生埋在地里与桃子、石榴、苹果高挂枝头放在一起写，这样写的作用是？","opts":["说明桃子和石榴等水果不好吃","说明花生在地里生长得特别慢","介绍秋天的水果种类非常丰富","对比突出花生默默奉献的可贵"],"ans":3,"exp":"语文园地一“词句段运用”重点：用对比的方法更能鲜明突出事物的特点。","noTtsQ":false},{"id":"u2-01","unit":"u2","type":"字音","point":"U2-1 易错字音（冀中的地道战/将相和）","q":"下列加点字的读音完全正确的一项是？","opts":["侵【略】（lüè）  防【御】（yù）","侵【略】（luè）  防【御】（yù）","侵【略】（lüè）  防【御】（xiè）","侵【略】（nüè）  防【御】（yù）"],"ans":0,"exp":"“侵略”读 lüè（不要误读成 luè 或 nüè），“防御”读 yù（不要看成“卸”）。","noTtsQ":true},{"id":"u2-02","unit":"u2","type":"字音","point":"U2-1 多音字辨析（强/划/削）","q":"秦王没能【强】逼蔺相如交璧，也无心【划】出十五座城，更不敢轻易【削】弱赵国。加点字读音依次是？","opts":["qiáng、huá、xuē","qiǎng、huà、xuē","qiǎng、huá、xiāo","qiáng、huà、xiāo"],"ans":1,"exp":"强逼（qiǎng，勉强强迫）、划出（huà，划分）、削弱（xuē，书面语减少）。","noTtsQ":true},{"id":"u2-03","unit":"u2","type":"字音","point":"U2-1 多音字辨析（冠/任）","q":"下列词语中，“冠”的读音与其他三项不同的是？","opts":["怒发冲冠","鸡冠花","夺得冠军","衣冠楚楚"],"ans":2,"exp":"“冠军”的“冠”读 guàn（第一位）；怒发冲冠、鸡冠、衣冠都指帽子或像帽子的东西，读 guān。","noTtsQ":true},{"id":"u2-04","unit":"u2","type":"字音","point":"U2-1 易错字音（“诺曼底号”遇难记）","q":"2026新版第7课《“诺曼底号”遇难记》中，加点字读音有误的一项是？","opts":["【剖】开（pōu）","主【宰】（zǎi）","【酣】睡（hān）","机【械】（jiè）"],"ans":3,"exp":"“机械”的“械”读 xiè，切忌受偏旁“戒”影响误读成 jiè。","noTtsQ":true},{"id":"u2-05","unit":"u2","type":"字形","point":"U2-2 易错字形（将相和）","q":"下面四个来自《将相和》的成语，书写完全正确的一项是？","opts":["完璧归赵","同心协利","无价之保","负荆请最"],"ans":0,"exp":"“完璧归赵”的“璧”指玉器，下面是“玉”；其余应为同心协力、无价之宝、负荆请罪。","noTtsQ":false},{"id":"u2-06","unit":"u2","type":"字形","point":"U2-2 易错字形（什么比猎豹的速度更快）","q":"下列词语中，书写完全没有错别字的一项是？","opts":["俯冲  火箭  赤到","猎豹  俯冲  浩瀚","喷射  一枚  油隼","置身  圆圈  隐敝"],"ans":1,"exp":"A 应为“赤道”，C 应为“游隼”，D 应为“隐蔽”；只有 B 项“猎豹 俯冲 浩瀚”全对。","noTtsQ":false},{"id":"u2-07","unit":"u2","type":"字形","point":"U2-2 易错字形（冀中的地道战）","q":"地道里设计了巧妙的岔道，能有效（fáng ài）敌人追击。括号里写法正确的是？","opts":["防碍","妨爱","妨碍","仿碍"],"ans":2,"exp":"“妨碍”的“妨”是女字旁，“碍”是石字旁，意为使事情不能顺利进行。","noTtsQ":false},{"id":"u2-08","unit":"u2","type":"字形","point":"U2-2 易错字形（“诺曼底号”遇难记）","q":"“哈尔威船长站在舰桥上，巍然屹立，像一尊黑色的雕像。”下列词语中字形有误的是？","opts":["维持秩序","惊慌失措","纹丝不动","失魂落泊"],"ans":3,"exp":"应写作“失魂落魄”（“魄”指魂魄，右边是鬼），不是“泊”。","noTtsQ":false},{"id":"u2-09","unit":"u2","type":"日积月累","point":"U2-3 惜时名言默写（陶渊明）","q":"“盛年不重来，一日难再晨。____，岁月不待人。”横线处应填？","opts":["及时当勉励","少壮不努力","一寸光阴金","黑发不知勤"],"ans":0,"exp":"晋代陶渊明《杂诗》：“盛年不重来，一日难再晨。及时当勉励，岁月不待人。”","noTtsQ":false},{"id":"u2-10","unit":"u2","type":"日积月累","point":"U2-3 惜时名言默写（葛洪）","q":"晋代葛洪的名言“不饱食以终日，____”告诫我们不要虚度光阴。横线处应填？","opts":["不废业于朝夕","不弃功于寸阴","不虚度于寸阴","不弃学于一时"],"ans":1,"exp":"葛洪原句为“不饱食以终日，不弃功于寸阴”，意为不要整天吃饱没事干，不因贪图安逸放弃一寸光阴的功业。","noTtsQ":false},{"id":"u2-11","unit":"u2","type":"日积月累","point":"U2-3 惜时名言作者与出处（岳飞）","q":"“莫等闲，白了少年头，空悲切。”这句激励人们珍惜青春的名句出自哪位爱国名将？","opts":["陆游","辛弃疾","岳飞","文天祥"],"ans":2,"exp":"此句出自南宋抗金名将岳飞的《满江红》，告诫人们切莫虚度青春，老大徒伤悲。","noTtsQ":false},{"id":"u2-12","unit":"u2","type":"日积月累","point":"U2-3 惜时名言默写（毛泽东）","q":"毛泽东在《满江红·和郭沫若同志》中写到：“多少事，从来急；天地转，光阴迫。____，只争朝夕。”","opts":["一百年太久","一千年太久","一时辰太短","一万年太久"],"ans":3,"exp":"原句是“一万年太久，只争朝夕”，表达抓紧每一分每一秒、争分夺秒的紧迫感。","noTtsQ":false},{"id":"u2-13","unit":"u2","type":"课文要点","point":"U2-4 提高阅读速度的方法","q":"第二单元教了多种“提高阅读速度”的方法，下列做法中不利于提高阅读速度的是？","opts":["遇到不懂的词就停下来回读","尽量连词成句地读，不要一个字一个字地读","带着问题读，寻找段落关键词句","集中注意力，一边读一边想"],"ans":0,"exp":"第二单元语文要素强调：集中注意力、尽量连词成句地读、不要回读，边读边抓住关键词句。","noTtsQ":false},{"id":"u2-14","unit":"u2","type":"课文要点","point":"U2-4 《将相和》三个小故事","q":"《将相和》根据汉代司马迁的《史记》改写，全文由哪三个小故事组成？","opts":["三顾茅庐、草船借箭、负荆请罪","完璧归赵、渑池会面、负荆请罪","完璧归赵、毛遂自荐、负荆请罪","卧薪尝胆、渑池会面、纸上谈兵"],"ans":1,"exp":"《将相和》依次写了“完璧归赵”“渑池会面”“负荆请罪”，赞扬了蔺相如顾全大局和廉颇知错就改。","noTtsQ":false},{"id":"u2-15","unit":"u2","type":"课文要点","point":"U2-4 《什么比猎豹的速度更快》速度排序","q":"根据《什么比猎豹的速度更快》一文，下面四种事物按速度从快到慢排列正确的是？","opts":["流星体 → 光 → 火箭 → 声音","光 → 声音 → 火箭 → 流星体","光 → 流星体 → 火箭 → 声音","火箭 → 光 → 流星体 → 声音"],"ans":2,"exp":"文中明确指出：光的速度最快（约30万千米/秒），其次是流星体、火箭、喷气式飞机、声音、游隼、猎豹。","noTtsQ":false},{"id":"u2-16","unit":"u2","type":"课文要点","point":"U2-4 《冀中的地道战》地道特点","q":"《冀中的地道战》中，冀中人民巧妙应对敌人的火攻、水攻和毒气攻，课文赞叹地道战是？","opts":["一种利用地形隐蔽储粮的方法","北方平原修建地下防空洞的先例","仅在夜间转移群众的秘密通道","我国抗日战争史上的惊人奇迹"],"ans":3,"exp":"冀中人民凭借无穷智慧创造了既能保护自己又能打击敌人的地道战，堪称我国抗日战争史上的奇迹。","noTtsQ":false},{"id":"u2-17","unit":"u2","type":"课文要点","point":"U2-4 《“诺曼底号”遇难记》人物品质","q":"2026新版移入的《“诺曼底号”遇难记》（作者雨果）中，哈尔威船长随船沉入大海，最能体现他的品质是？","opts":["忠于职守、舍己救人","固执己见、不听劝告","勇敢果断、热爱航海","冷静沉着、经验丰富"],"ans":0,"exp":"哈尔威船长沉着指挥，让除自己外的全部60人安全撤离，自己践行船长职责与船共存亡，展现了忠于职守、舍己救人的精神。","noTtsQ":false},{"id":"u2-18","unit":"u2","type":"词句运用","point":"U2-5 概括语句主要意思","q":"“只要我们按下手电筒的开关，立刻会出现一束光柱。光的速度是惊人的，大约是30万千米每秒。”用最简短的话概括句意是？","opts":["手电筒开关很好按。","光的传播速度惊人。","每秒大约有30万千米。","手电筒能发出一束光。"],"ans":1,"exp":"园地二“词句段运用”训练用简练的话概括句意，这两句核心就是在说“光的速度惊人”。","noTtsQ":false},{"id":"u2-19","unit":"u2","type":"词句运用","point":"U2-5 把成语意思用具体情景表现出来","q":"下面哪一句话最能用具体情景表现出“左右为难”这个成语的意思？","opts":["他每天按时完成功课，从未让老师和父母操过一点儿心。","听到老师当众表扬自己，他红着脸低头露出不好意思的笑。","去打球怕作业写不完，不去又怕朋友失望，他急得直挠头。","大家齐心协力把教室打扫得窗明几净，心里别提多高兴了。"],"ans":2,"exp":"“左右为难”指无论怎样做都有难处，C 项通过两种选择的纠结把成语演活了。","noTtsQ":false},{"id":"u2-20","unit":"u2","type":"词句运用","point":"U2-5 词语辨析（理所当然/难以置信）","q":"“听到神舟飞船又一次快速顺利对接的消息，大家欢呼雀跃，这速度简直令人____。”横线处填哪一项最合适？","opts":["理直气壮","理所当然","同心协力","难以置信"],"ans":3,"exp":"难以置信指很难相信（形容速度快得惊人）；理所当然指按道理应当如此，同心协力指团结合作。","noTtsQ":false},{"id":"u3-01","unit":"u3","type":"字音","point":"U3-1 易错字音（猎人海力布）","q":"下列《猎人海力布》中的加点字，读音完全正确的一项是？","opts":["【酬】谢（chóu）  叮【嘱】（zhǔ）","【酬】谢（zhōu）  叮【嘱】（zhǔ）","【酬】谢（chóu）  叮【嘱】（shǔ）","【酬】谢（cóu）   叮【嘱】（zǔ）"],"ans":0,"exp":"酬谢读 chóu（翘舌二声），叮嘱读 zhǔ（翘舌三声），不要把“嘱”读成 shǔ。","noTtsQ":true},{"id":"u3-02","unit":"u3","type":"字音","point":"U3-1 易错字音（牛郎织女）","q":"王母娘娘虽放狠话哪怕织女藏在【珊】瑚礁上也要抓回，最后却【拗】不过织女。加点字读音依次是？","opts":["sān、niù","shān、niù","shān、ǎo","shān、yòu"],"ans":1,"exp":"“珊瑚”的“珊”是翘舌音 shān；“拗不过”的“拗”读 niù（表示固执、不顺从）。","noTtsQ":true},{"id":"u3-03","unit":"u3","type":"字音","point":"U3-1 多音字辨析（落/缝/挨）","q":"下列词语中，“落”字的读音与“丢三落四”相同的一项是？","opts":["落花生","降落伞","落了一页","水落石出"],"ans":2,"exp":"“丢三落四”和“落了一页”中表示遗漏、忘记，都读 là；其余三项均读 luò。","noTtsQ":true},{"id":"u3-04","unit":"u3","type":"字音","point":"U3-1 易错字音（牛郎织女）","q":"下列词语中，加点字读音有误的一项是？","opts":["【酿】酒（niàng）","勤勤【恳】恳（kěn）","【瞌】睡（kē）","【筛】土（shī）"],"ans":3,"exp":"“筛土”的“筛”读 shāi（一声），不是 shī。","noTtsQ":true},{"id":"u3-05","unit":"u3","type":"字形","point":"U3-2 易错字形（猎人海力布）","q":"“海力布发誓不会把宝石的秘密说出去，乡亲们却不相信，他只好说出实话。”下列字形全对的是？","opts":["发誓  谎话  焦急","发势  慌话  焦急","发誓  谎话  礁急","发誓  荒话  焦及"],"ans":0,"exp":"“发誓”下面是言，“谎话”是言字旁，“焦急”上面是隹下面是四点底。","noTtsQ":false},{"id":"u3-06","unit":"u3","type":"字形","point":"U3-2 易错字形（第三单元词语）","q":"下列第三单元的词语中，书写完全没有错别字的一项是？","opts":["嫂子  游泳  洁婚","嫂子  稀罕  晚霞","稀汉  晚霞  一辈子","珍宝  叮瞩  托付"],"ans":1,"exp":"A 应为“结婚”，C 应为“稀罕”，D 应为“叮嘱”。","noTtsQ":false},{"id":"u3-07","unit":"u3","type":"字形","point":"U3-2 易错字形（乞巧）","q":"古诗《乞巧》中“七夕今____看碧____”，两个横线处正确的字依次是？","opts":["霄；宵","宵；消","宵；霄","消；霄"],"ans":2,"exp":"“今宵”指今夜，宝盖头“宵”表示夜晚；“碧霄”指蓝天，雨字头“霄”表示天空云霄！","noTtsQ":false},{"id":"u3-08","unit":"u3","type":"字形","point":"U3-2 易错字形（延迟/崩塌）","q":"大山马上要（bēng tā）了，大家不能再（yán chí）了！括号里两个词语写法正确的是？","opts":["崩踏  延迟","崩塌  延池","绷塌  延迟","崩塌  延迟"],"ans":3,"exp":"“崩塌”的“塌”是提土旁（泥土倒塌），“延迟”的“延”里面是正字变形、不是“廷”。","noTtsQ":false},{"id":"u3-09","unit":"u3","type":"日积月累","point":"U3-3 古诗《乞巧》默写","q":"唐代林杰的《乞巧》后两句是：“家家乞巧望秋月，____。”横线处应填？","opts":["穿尽红丝几万条","牵牛织女渡河桥","七夕今宵看碧霄","穿尽红线千万条"],"ans":0,"exp":"原诗为“家家乞巧望秋月，穿尽红丝几万条”，注意是“红丝”不是“红线”。","noTtsQ":false},{"id":"u3-10","unit":"u3","type":"日积月累","point":"U3-3 古诗《乞巧》节日与习俗","q":"古诗《乞巧》描写的是我国哪个传统节日的习俗？","opts":["中秋节","七夕节","重阳节","端午节"],"ans":1,"exp":"农历七月初七是七夕节，也叫乞巧节，古代女子对着月亮穿针引线向织女乞求智巧。","noTtsQ":false},{"id":"u3-11","unit":"u3","type":"词句运用","point":"U3-3 俗语与成语对应（园地三）","q":"语文园地三中，与成语“直言不讳”意思相近的俗语是？","opts":["吃水不忘挖井人","前怕狼后怕虎","打开天窗说亮话","鼻子都气歪了"],"ans":2,"exp":"打开天窗说亮话 = 直言不讳；吃水不忘挖井人 = 饮水思源；前怕狼后怕虎 = 畏首畏尾。","noTtsQ":false},{"id":"u3-12","unit":"u3","type":"词句运用","point":"U3-3 俗语与成语对应（园地三）","q":"下列俗语与成语的对应关系中，不正确的一项是？","opts":["鼻子都气歪了 — 气急败坏","吃水不忘挖井人 — 饮水思源","一个巴掌拍不响 — 孤掌难鸣","前怕狼后怕虎 — 狐假虎威"],"ans":3,"exp":"“前怕狼后怕虎”形容胆小怕事、顾虑重重，对应的成语是“畏首畏尾”，不是“狐假虎威”。","noTtsQ":false},{"id":"u3-13","unit":"u3","type":"课文要点","point":"U3-4 《猎人海力布》情节与品质","q":"海力布明知说出宝石的秘密会变成石头，还是向乡亲们说出了实话，最能体现他怎样的品质？","opts":["舍己为人、热心助人","机智勇敢、善于打猎","诚实守信、言出必行","谦虚谨慎、不贪财物"],"ans":0,"exp":"为了救全村乡亲的性命，海力布宁可牺牲自己变成石头，最核心体现的是舍己为人、热心助人的精神。","noTtsQ":false},{"id":"u3-14","unit":"u3","type":"课文要点","point":"U3-4 《猎人海力布》宝石来历","q":"在《猎人海力布》中，海力布是从谁那里得到那颗能听懂动物语言的宝石的？","opts":["牛郎家的老牛","龙宫里的龙王","天上的喜鹊仙","村里的老猎人"],"ans":1,"exp":"海力布从老鹰爪下救了小白蛇，小白蛇的父亲龙王为了酬谢他，把嘴里含的宝石送给了他。","noTtsQ":false},{"id":"u3-15","unit":"u3","type":"课文要点","point":"U3-4 《牛郎织女》整理者与情节","q":"课本里的《牛郎织女》是我国四大民间故事之一，它的整理者是哪位著名教育家、作家？","opts":["冰心","冯骥才","叶圣陶","郭沫若"],"ans":2,"exp":"统编版课本里的《牛郎织女（一）（二）》由著名作家、教育家叶圣陶整理改写。","noTtsQ":false},{"id":"u3-16","unit":"u3","type":"课文要点","point":"U3-4 快乐读书吧（中国四大民间故事）","q":"下列哪一组全部属于“中国四大民间故事”？","opts":["牛郎织女、猎人海力布、孟姜女、白蛇传","牛郎织女、孟姜女、田螺姑娘、白蛇传","梁山伯与祝英台、愚公移山、牛郎织女、白蛇传","牛郎织女、孟姜女、梁山伯与祝英台、白蛇传"],"ans":3,"exp":"中国四大民间故事是：《牛郎织女》《孟姜女》《梁山伯与祝英台》《白蛇传》。","noTtsQ":false},{"id":"u3-17","unit":"u3","type":"课文要点","point":"U3-4 创造性复述民间故事方法","q":"第三单元教我们“创造性地复述故事”，下面哪一种做法不符合这个要求？","opts":["一字不漏地死背课文原话","换一种人称（如以海力布的口吻）来讲","为故事里简略的情节添上合理的对话和动作","大胆想象，把故事里最精彩的部分先讲出来"],"ans":0,"exp":"创造性复述鼓励换人称、添细节、调整顺序让故事更生动，而不是死记硬背照本宣科。","noTtsQ":false},{"id":"u3-18","unit":"u3","type":"词句运用","point":"U3-5 俗语与成语表达效果对比","q":"对比“他听了这件事气急败坏”和“他听了这件事鼻子都气歪了”，俗语在表达上的独特效果是？","opts":["更加庄重、适合写公文","更加通俗生动、富有画面感","字数更少、更加简练","意思更深奥、难以理解"],"ans":1,"exp":"俗语来自日常生活，比成语更口语化、更幽默生动，画面感极强。","noTtsQ":false},{"id":"u3-19","unit":"u3","type":"课文要点","point":"U3-5 《牛郎织女》不可思议之处","q":"民间故事常常充满奇幻色彩，《牛郎织女》中最能体现这种奇幻想象的情节是？","opts":["牛郎每天放牛、割草、打扫牛棚","嫂子只分给牛郎一头老牛和一辆破车","老牛开口说话，披上牛皮能上天，喜鹊搭桥","织女在家里织彩锦、照看两个孩子"],"ans":2,"exp":"老牛开口指路、牛皮飞天、王母划天河、喜鹊搭桥都是民间故事神奇的想象。","noTtsQ":false},{"id":"u3-20","unit":"u3","type":"词句运用","point":"U3-5 词语辨析（成家立业/相依为命）","q":"“牛郎从小没有爹娘，只有那头老牛和他____。”横线处最恰当的成语是？","opts":["眉开眼笑","无拘无束","千真万确","相依为命"],"ans":3,"exp":"相依为命指互相依靠着过日子，谁也离不开谁，准确写出了牛郎和老牛的深厚感情。","noTtsQ":false},{"id":"u4-01","unit":"u4","type":"字音","point":"U4-1 易错字音（古诗三首）","q":"下列第四单元《古诗三首》中的加点字，读音完全正确的一项是？","opts":["家【祭】（jì）  万马齐【喑】（yīn）","家【祭】（jì）  万马齐【喑】（àn）","家【祭】（chá） 万马齐【喑】（yīn）","家【祭】（jì）  万马齐【喑】（yìn）"],"ans":0,"exp":"“家祭”读 jì，“万马齐喑”的“喑”意为沉默不语，读 yīn（一声），不要误读成 àn！","noTtsQ":true},{"id":"u4-02","unit":"u4","type":"字音","point":"U4-1 易错字音（少年中国说）","q":"《少年中国说（节选）》中，“【潜】龙腾渊，鳞爪飞扬……干将发【硎】，有作其芒。”加点字读音依次是？","opts":["qiǎn、xíng","qián、xíng","qián、kāi","qiǎn、xīng"],"ans":1,"exp":"潜龙读 qián（二声，不要读三声），硎（磨刀石）读 xíng。","noTtsQ":true},{"id":"u4-03","unit":"u4","type":"字音","point":"U4-1 易错字音（圆明园的毁灭/梅兰芳）","q":"下列加点字的读音有误的一项是？","opts":["【殿】堂（diàn）","玲珑【剔】透（tī）","【蓄】须明志（chù）","众星【拱】月（gǒng）"],"ans":2,"exp":"“蓄须明志”的“蓄”表示留着、积聚，读 xù，不读 chù。","noTtsQ":true},{"id":"u4-04","unit":"u4","type":"字音","point":"U4-1 易错字音（己亥杂诗）","q":"《己【亥】杂诗》诗题中的“亥”和诗句“我劝天公重【抖擞】”中的“抖擞”，读音完全正确的是？","opts":["gāi、dǒu shǔ","hài、dǒu shǒu","hé、dǒu sǒu","hài、dǒu sǒu"],"ans":3,"exp":"己亥（jǐ hài）是清代道光十九年（1839年），抖擞读 dǒu sǒu（平舌三声）。","noTtsQ":true},{"id":"u4-05","unit":"u4","type":"字形","point":"U4-2 易错字形（题临安邸/示儿）","q":"默写《古诗三首》时，下列诗句中字形完全没有错误的一项是？","opts":["王师北定中原日，家祭无忘告乃翁。","山外青山楼外楼，西湖歌午几时休？","暖风熏得游人醉，直把杭州做汴州。","九州生气侍风雷，万马齐喑究可哀。"],"ans":0,"exp":"B 应为“歌舞”，C 应为“作汴州”（不是“做”！），D 应为“恃风雷”（竖心旁，依靠）。","noTtsQ":false},{"id":"u4-06","unit":"u4","type":"字形","point":"U4-2 易错字形（圆明园的毁灭）","q":"下列来自《圆明园的毁灭》的词语，书写完全正确的一项是？","opts":["毁灭  统消  漫游","殿堂  宏伟  销毁","金碧辉皇  建筑  境界","不可古量  闯进  奉命"],"ans":1,"exp":"A 应为“统统”，C 应为“金碧辉煌”（火字旁），D 应为“不可估量”。","noTtsQ":false},{"id":"u4-07","unit":"u4","type":"字形","point":"U4-2 易错字形（少年中国说）","q":"《少年中国说（节选）》中“红日初升，其道大光。河出伏流，一____汪洋”，横线处正确的字是？","opts":["泄","写","泻","卸"],"ans":2,"exp":"“一泻汪洋”的“泻”形容水流倾泻奔涌，右边是“写”，不要写成“泄”。","noTtsQ":false},{"id":"u4-08","unit":"u4","type":"字形","point":"U4-2 易错字形（园地四成语）","q":"下列第四单元“日积月累”成语中，有错别字的一项是？","opts":["安居乐业","国泰民安","兵荒马乱","生灵图炭"],"ans":3,"exp":"应写作“生灵涂炭”（涂指泥沼，炭指炭火，形容百姓陷入极端困苦），不是“图”。","noTtsQ":false},{"id":"u4-09","unit":"u4","type":"古诗文","point":"U4-3 《示儿》字词理解","q":"陆游《示儿》中“死去元知万事空，但悲不见九州同”里的“元”和“九州”分别指什么？","opts":["本来；代指中国","元朝；九座山峰","开始；九条大河","原本；九个城镇"],"ans":0,"exp":"“元”同“原”，意为“本来”；“九州”是中国古代的代称，“九州同”指国家统一。","noTtsQ":false},{"id":"u4-10","unit":"u4","type":"古诗文","point":"U4-3 《题临安邸》主旨理解","q":"林升《题临安邸》中“暖风熏得游人醉，直把杭州作汴州”讽刺了怎样的现象？","opts":["杭州春天的微风让人想睡觉","南宋权贵沉迷享乐、忘了收复失地","百姓喜欢到杭州西湖游玩赏景","汴州离杭州太远所以回不去了"],"ans":1,"exp":"“暖风”既指春风也暗指靡靡之音，诗句尖锐讽刺南宋统治者偏安杭州、忘却国耻。","noTtsQ":false},{"id":"u4-11","unit":"u4","type":"古诗文","point":"U4-3 《己亥杂诗》默写与寓意","q":"清代龚自珍在《己亥杂诗》中呼吁打破常规、广纳人才的名句是？","opts":["王师北定中原日，家祭无忘告乃翁。","九州生气恃风雷，万马齐喑究可哀。","我劝天公重抖擞，不拘一格降人材。","山外青山楼外楼，西湖歌舞几时休？"],"ans":2,"exp":"“我劝天公重抖擞，不拘一格降人材”表达了诗人期待变革、不拘泥一种规格选拔人才的强烈愿望（课本写作“人材”）。","noTtsQ":false},{"id":"u4-12","unit":"u4","type":"古诗文","point":"U4-3 《少年中国说》必背默写","q":"梁启超《少年中国说（节选）》中，“美哉，我少年中国，与天不老！壮哉，我中国少年，____！”横线处应填？","opts":["与地无疆","与日同辉","与山同寿","与国无疆"],"ans":3,"exp":"原文为“美哉，我少年中国，与天不老！壮哉，我中国少年，与国无疆！”","noTtsQ":false},{"id":"u4-13","unit":"u4","type":"课文要点","point":"U4-4 《少年中国说》核心主旨","q":"《少年中国说（节选）》开头用一连串排比“少年智则国智，少年富则国富，少年强则国强……”强调了什么？","opts":["建设少年中国的责任在中国少年身上","只有成年人才能建设强大的国家","中国古代的历史十分悠久灿烂","少年只要身体强壮就可以了"],"ans":0,"exp":"作者把中国少年的命运与国家的前途紧紧相连，激励中国少年发愤图强、担当大任。","noTtsQ":false},{"id":"u4-14","unit":"u4","type":"课文要点","point":"U4-4 《圆明园的毁灭》写作手法","q":"《圆明园的毁灭》题目是“毁灭”，却用大量篇幅先写圆明园昔日的辉煌，这样写的主要用意是？","opts":["因为作者不太熟悉圆明园被毁灭的经过","以昔日辉煌反衬毁灭痛心，激起爱国愤慨","为了向各地游客详细介绍圆明园的风景","为了说明清代皇家园林修建的房屋极多"],"ans":1,"exp":"先写极致的辉煌，再写化为灰烬，形成强烈对比，更能激发读者对侵略者的愤慨与对祖国文化的热爱。","noTtsQ":false},{"id":"u4-15","unit":"u4","type":"课文要点","point":"U4-4 《圆明园的毁灭》史实记忆","q":"圆明园是由哪三座园林组成的？又是哪一年被英法联军闯入毁灭的？","opts":["圆明园、颐和园、万春园；1840年","圆明园、绮春园、畅春园；1900年","圆明园、绮春园、长春园；1860年","圆明园、万春园、静宜园；1894年"],"ans":2,"exp":"圆明园由圆明园、绮春园、长春园组成（合称“圆明三园”），于1860年10月被英法联军放火焚毁。","noTtsQ":false},{"id":"u4-16","unit":"u4","type":"课文要点","point":"U4-4 《梅兰芳蓄须明志》（2026新版新增）","q":"2026新版编入第四单元的《梅兰芳蓄须明志》中，京剧大师梅兰芳蓄起胡须是为了？","opts":["打算改行不再演旦角，改演老生角色","年纪大了留胡须显得更加沉稳大方","生了重病卧床休养，没精力刮胡子","拒为日本侵略者演戏，坚守民族气节"],"ans":3,"exp":"梅兰芳以演旦角闻名，蓄须就无法上台演旦角，他宁可卖房、打针装病也不向侵略者低头，展现了崇高的民族气节。","noTtsQ":false},{"id":"u4-17","unit":"u4","type":"日积月累","point":"U4-4 园地四盛世与乱世成语","q":"下列第四单元“日积月累”成语中，哪一组全部是形容社会动荡、百姓困苦的？","opts":["多事之秋  流离失所  内忧外患","太平盛世  国泰民安  丰衣足食","政通人和  哀鸿遍野  民不聊生","夜不闭户  路不拾遗  兵荒马乱"],"ans":0,"exp":"多事之秋、流离失所、内忧外患都形容乱世；其余三项混入了太平盛世、政通人和、夜不闭户等盛世成语。","noTtsQ":false},{"id":"u4-18","unit":"u4","type":"词句运用","point":"U4-5 感情色彩（褒义 vs 贬义）","q":"语文园地四练习词语的感情色彩，下面哪一组词语“一褒一贬”对应完全正确？","opts":["举世闻名（贬） — 臭名远扬（褒）","足智多谋（褒） — 诡计多端（贬）","处心积虑（褒） — 呕心沥血（贬）","兴高采烈（贬） — 得意忘形（褒）"],"ans":1,"exp":"足智多谋是褒义，诡计多端是贬义；举世闻名、呕心沥血、兴高采烈都是褒义词。","noTtsQ":false},{"id":"u4-19","unit":"u4","type":"词句运用","point":"U4-5 顿号与逗号的区分（园地四）","q":"“园中不仅有民族建筑□还有西洋景观。上自先秦时代的青铜礼器□下至唐□宋□元□明□清历代的名人书画。”方框里标点依次是？","opts":["、  ，  、  、  、  、","，  、  ，  ，  ，  ，","，  ，  、  、  、  、","，  ；  、  、  、  、"],"ans":2,"exp":"分句之间用逗号，句子内部并列的短词语（唐、宋、元、明、清）之间用顿号。","noTtsQ":false},{"id":"u4-20","unit":"u4","type":"课文要点","point":"U4-5 单元语文要素（结合资料体会情感）","q":"读第四单元《古诗三首》《圆明园的毁灭》等文章时，本单元教给我们的核心阅读方法是？","opts":["尽量加快默读速度，跳过难懂的词句","只看课文配图就能完全明白文章内容","把课文情节改写成轻松有趣的童话","结合相关资料，体会课文表达的感情"],"ans":3,"exp":"第四单元语文要素是“结合资料，体会课文表达的思想感情”。","noTtsQ":false},{"id":"u5-01","unit":"u5","type":"字音","point":"U5-1 易错字音（太阳）","q":"《太阳》一课中，下列加点字的读音完全正确的一项是？","opts":["【摄】氏度（shè）  杀【菌】（jūn）","【摄】氏度（niè）  杀【菌】（jūn）","【摄】氏度（shè）  杀【菌】（jǔn）","【摄】氏度（shē）  杀【菌】（jùn）"],"ans":0,"exp":"摄氏度读 shè（四声），杀菌读 jūn（一声，不要误读成三声或四声）。","noTtsQ":true},{"id":"u5-02","unit":"u5","type":"字音","point":"U5-1 易错字音（金字塔，2026新版新增）","q":"2026新版第五单元《金字塔》中，“【熠】熠发光、泛【滥】、【黏】着物”加点字读音依次是？","opts":["xí、làn、zhān","yì、làn、nián","yì、liàn、nián","yǔ、làn、zhān"],"ans":1,"exp":"熠熠发光（yì）、泛滥（làn）、黏着物（“黏”只读 nián，不读 zhān）。","noTtsQ":true},{"id":"u5-03","unit":"u5","type":"字音","point":"U5-1 多音字辨析（埋）","q":"“煤炭是远古时代的植物【埋】在地层底下变成的。”下列加点字与句中“埋”读音不同的是？","opts":["【埋】伏","掩【埋】","【埋】怨","【埋】头"],"ans":2,"exp":"“埋怨”读 mán；埋在地层、埋伏、掩埋、埋头都读 mái。","noTtsQ":true},{"id":"u5-04","unit":"u5","type":"字音","point":"U5-1 易错字音（太阳/金字塔）","q":"下列加点字的读音有误的一项是？","opts":["繁【殖】（zhí）","治【疗】（liáo）","精【湛】（zhàn）","【遐】想（jiǎ）"],"ans":3,"exp":"“遐想”意为悠远地思索或想象，读 xiá（二声），不要误读成 jiǎ。","noTtsQ":true},{"id":"u5-05","unit":"u5","type":"字形","point":"U5-2 易错字形（太阳）","q":"下列来自《太阳》一课的词语，书写完全没有错别字的一项是？","opts":["繁殖  粮食  煤炭","繁直  粮食  煤炭","繁殖  娘食  地区","杀菌  治辽  寸草不生"],"ans":0,"exp":"A 全部正确；B 应为“繁殖”，C 应为“粮食”，D 应为“治疗”。","noTtsQ":false},{"id":"u5-06","unit":"u5","type":"字形","point":"U5-2 易错字形（摄氏度/煤炭）","q":"太阳表面温度有五千多（shè shì dù），没有它就没有（méi tàn）。括号里写法全对的是？","opts":["摄士度  煤炭","摄氏度  煤炭","摄氏度  煤碳","慑氏度  煤炭"],"ans":1,"exp":"“摄氏度”的“氏”不要多加一点写成“民”；“煤炭”的“炭”是山字头（木炭、煤炭）。","noTtsQ":false},{"id":"u5-07","unit":"u5","type":"字形","point":"U5-2 易错字形（金字塔）","q":"下列出自《金字塔》的词语，字形完全正确的一项是？","opts":["情不自经","不可思义","熠熠发光","豪不逊色"],"ans":2,"exp":"A 应为“情不自禁”，B 应为“不可思议”，D 应为“毫不逊色”。","noTtsQ":false},{"id":"u5-08","unit":"u5","type":"字形","point":"U5-2 易错字形（杀菌/抵得上/预防）","q":"下列句子中，没有错别字的一项是？","opts":["太阳光有杀菌的作用，我们可以利用它来预方疾病。","太阳离我们有一亿五千万千米远，坐飞机也要飞二十己年。","约一百三十万个地球的体积才能低得上一个太阳。","没有太阳，地球上到处是黑暗，到处是寒冷，寸草不生。"],"ans":3,"exp":"A 应为“预防”，B 应为“二十几年”，C 应为“抵得上”；只有 D 项没有错别字。","noTtsQ":false},{"id":"u5-09","unit":"u5","type":"说明方法","point":"U5-3 说明方法识别（列数字）","q":"“太阳离我们约有一亿五千万千米远。”这句话主要运用的说明方法是？","opts":["列数字","打比方","举例子","分类别"],"ans":0,"exp":"用具体准确的数据“一亿五千万千米”来说明太阳离地球远，这是列数字。","noTtsQ":false},{"id":"u5-10","unit":"u5","type":"说明方法","point":"U5-3 说明方法识别（作比较）","q":"“约一百三十万个地球的体积才能抵得上一个太阳。”这句话除了列数字，还运用了哪种说明方法？","opts":["打比方","作比较","举例子","下定义"],"ans":1,"exp":"把读者熟悉的地球与太阳拿来对比，突出太阳体积之大，这是作比较。","noTtsQ":false},{"id":"u5-11","unit":"u5","type":"说明方法","point":"U5-3 说明方法识别（打比方）","q":"“太阳会发光，会发热，是个大火球。”这句话运用的说明方法是？","opts":["列数字","作比较","打比方","举例子"],"ans":2,"exp":"把太阳比作“大火球”，在说明文中把比喻称作“打比方”，能把事物特点写得生动形象。","noTtsQ":false},{"id":"u5-12","unit":"u5","type":"说明方法","point":"U5-3 说明方法识别（举例子）","q":"“到太阳上去，如果步行，日夜不停地走，差不多要走三千五百年；就是坐飞机，也要飞二十几年。”这里除了列数字，还用了？","opts":["打比方","分类别","下定义","举例子"],"ans":3,"exp":"举“步行”和“坐飞机”两个具体例子，把抽象遥远的距离变得通俗易懂，这是举例子。","noTtsQ":false},{"id":"u5-13","unit":"u5","type":"课文要点","point":"U5-4 《太阳》文章结构与特点","q":"《太阳》一文先介绍了太阳哪三个方面的特点，接着又写了什么？","opts":["远、大、热；太阳与人类的密切关系","圆、亮、美；太阳怎样绕地球转动","高、远、冷；太阳怎么形成云和雨","红、大、亮；人类登月和太阳的故事"],"ans":0,"exp":"《太阳》前半部分写太阳“远、大、热”三大特点，后半部分写太阳与人类生活的密切关系。","noTtsQ":false},{"id":"u5-14","unit":"u5","type":"课文要点","point":"U5-4 《金字塔》两篇短文写法对比","q":"2026新版第五单元《金字塔》由两篇短文组成：《金字塔夕照》和《不可思议的金字塔》，它们在写法上的区别是？","opts":["两篇都是用图表和数字介绍的说明书","前者是抒情散文，后者是非连续性文本","前者是神话传说，后者是游记日记","两篇都是用诗歌形式赞美埃及风景"],"ans":1,"exp":"《金字塔夕照》语言优美、重在抒情写景；《不可思议的金字塔》图文并茂、用数据说明，属于非连续性文本。","noTtsQ":false},{"id":"u5-15","unit":"u5","type":"课文要点","point":"U5-4 《金字塔》胡夫金字塔特点","q":"根据《不可思议的金字塔》，世界上最大的金字塔是哪一座？它建在非洲哪条大河附近？","opts":["狮身人面像；黄河","太阳金字塔；亚马逊河","胡夫金字塔；尼罗河","胡夫金字塔；长江"],"ans":2,"exp":"最大的金字塔是胡夫金字塔，古埃及文明发源于尼罗河畔。","noTtsQ":false},{"id":"u5-16","unit":"u5","type":"课文要点","point":"U5-4 说明文语言的准确性","q":"“太阳离我们约有一亿五千万千米远。”句中的“约”字能不能删掉？为什么？","opts":["能删，删掉后句子显得更短更顺口","能删，因为太阳离地球正好一亿五千万千米","不能删，因为“约”字是一种比喻修辞","不能删，“约”表示估计，体现说明文语言的准确性"],"ans":3,"exp":"说明文非常讲究用词准确严谨，“约”“差不多”等词表示大约数，删去就不符合科学事实了。","noTtsQ":false},{"id":"u5-17","unit":"u5","type":"课文要点","point":"U5-4 单元语文要素（说明性文章）","q":"第五单元是习作单元，写说明性文章《介绍一种事物》时，下列哪条建议最恰当？","opts":["抓住事物鲜明特点，恰当运用说明方法写清楚","多编造奇幻离奇的故事情节吸引读者","通篇只写自己的心情，不必介绍事物特点","把网上的资料整段抄下来拼凑在一起"],"ans":0,"exp":"第五单元习作核心是：搜集资料，用恰当的说明方法，把一种事物的特点介绍清楚。","noTtsQ":false},{"id":"u5-18","unit":"u5","type":"词句运用","point":"U5-5 关联词辨析（太阳）","q":"“____太阳离地球太远了，____看上去只有一个盘子那么大。”横线处应填哪组关联词？","opts":["虽然……但是……","因为……所以……","不仅……而且……","只要……就……"],"ans":1,"exp":"前面“离地球太远”是原因，后面“看上去像盘子”是结果，属于因果关系，用“因为……所以……”。","noTtsQ":false},{"id":"u5-19","unit":"u5","type":"词句运用","point":"U5-5 关联词辨析（如果……就……）","q":"“____没有太阳，地球上____不会有植物，也不会有动物。”横线处最恰当的关联词是？","opts":["即使……也……","既然……就……","如果……就……","无论……都……"],"ans":2,"exp":"这是对“没有太阳”的假设推理，属于假设关系，应填“如果……就……”。","noTtsQ":false},{"id":"u5-20","unit":"u5","type":"说明方法","point":"U5-5 综合辨别说明方法","q":"“这座电视塔高 368 米，大约有 120 层楼那么高。”这句话运用的说明方法是？","opts":["打比方、举例子","分类别、打比方","举例子、作比较","列数字、作比较"],"ans":3,"exp":"“368米”“120层”是列数字，拿电视塔高度和楼层高度相比是作比较。","noTtsQ":false},{"id":"u6-01","unit":"u6","type":"字音","point":"U6-1 易错字音（慈母情深）","q":"《慈母情深》中，下列加点字的读音完全正确的一项是？","opts":["【龟】裂（jūn）  【脊】背（jǐ）","【龟】裂（guī）  【脊】背（jǐ）","【龟】裂（jūn）  【脊】背（jí）","【龟】裂（guī）  【脊】背（jī）"],"ans":0,"exp":"形容皮肤或土地裂开时，“龟裂”读 jūn（一声，千万别读 guī！）；“脊背”读 jǐ（三声）。","noTtsQ":true},{"id":"u6-02","unit":"u6","type":"字音","point":"U6-1 易错字音（父爱之舟）","q":"《父爱之舟》中，“客【栈】、蚕【茧】、纸【屑】、偏【僻】”加点字的读音完全正确的是？","opts":["zhàn、jiǎn、xiāo、pì","zhàn、jiǎn、xiè、pì","zàn、jiǎn、xiè、bì","zhàn、chóng、xuè、pì"],"ans":1,"exp":"客栈（zhàn）、蚕茧（jiǎn）、纸屑（xiè，不读 xiāo）、偏僻（pì，不读 bì）。","noTtsQ":true},{"id":"u6-03","unit":"u6","type":"字音","point":"U6-1 易错字音（航天员写给孩子的信）","q":"2026新版第19课《航天员写给孩子的信》中，加点字读音有误的一项是？","opts":["涟【漪】（yī）","【铠】甲（kǎi）","软【肋】（lè）","凯【旋】（xuán）"],"ans":2,"exp":"“软肋”的“肋”读 lèi（四声），意为最脆弱、最牵挂的地方，不要误读成 lè。","noTtsQ":true},{"id":"u6-04","unit":"u6","type":"字音","point":"U6-1 易错字音（慈母情深/父爱之舟）","q":"下列加点字的读音，错误的一项是？","opts":["压【抑】（yì）","【颓】败（tuí）","【攥】着（zuàn）","高【跷】（qiào）"],"ans":3,"exp":"“高跷”的“跷”读 qiāo（一声，踩高跷），不是四声 qiào。","noTtsQ":true},{"id":"u6-05","unit":"u6","type":"字形","point":"U6-2 易错字形（慈母情深）","q":"下列来自《慈母情深》的词语，书写完全没有错别字的一项是？","opts":["忙碌  噪声  忍心","忙录  噪音  忍心","辞退  权历  压抑","竞然  酷暑  脊背"],"ans":0,"exp":"B 应为“忙碌”，C 应为“权利”，D 应为“竟然”（中间是“日”，不是“竞”）。","noTtsQ":false},{"id":"u6-06","unit":"u6","type":"字形","point":"U6-2 易错字形（父爱之舟）","q":"下列来自《父爱之舟》的词语中，字形完全正确的一组是？","opts":["启笛  陪嫁  考场","启迪  陪伴  毕业","陪半  毕页  蚕丝","暑天  煮饭  纸宵"],"ans":1,"exp":"A 应为“启迪”，C 应为“陪伴”“毕业”，D 应为“纸屑”；只有 B 项全对。","noTtsQ":false},{"id":"u6-07","unit":"u6","type":"字形","point":"U6-2 易错字形（震耳欲聋）","q":"七八十台破缝纫机发出的噪声（zhèn ěr yù lóng）。括号里正确的写法是？","opts":["振耳欲聋","震耳遇聋","震耳欲聋","振耳预聋"],"ans":2,"exp":"“震耳欲聋”指声音大得快把耳朵震聋了，用雨字头的“震”（震动），不是“振”。","noTtsQ":false},{"id":"u6-08","unit":"u6","type":"字形","point":"U6-2 易错字形（游子吟）","q":"默写第六单元日积月累《游子吟》时，字形完全正确的一句是？","opts":["慈母手中线，游子身上依。","临行密密逢，意恐迟迟归。","谁言寸草心，报得三春辉。","临行密密缝，意恐迟迟归。"],"ans":3,"exp":"A 应为“身上衣”，B 应为“密密缝”（绞丝旁缝衣服），C 应为“三春晖”（日字旁阳光）。","noTtsQ":false},{"id":"u6-09","unit":"u6","type":"日积月累","point":"U6-3 《游子吟》作者与默写（2026新版）","q":"2026新版语文园地六“日积月累”收录了《游子吟》，其作者和赞颂母爱的名句分别是？","opts":["唐·孟郊；谁言寸草心，报得三春晖。","唐·孟浩然；谁言寸草心，报得三春晖。","宋·孟郊；临行密密缝，意恐迟迟归。","唐·白居易；慈母手中线，游子身上衣。"],"ans":0,"exp":"《游子吟》是唐代诗人孟郊的作品，“谁言寸草心，报得三春晖”以小草比喻子女，以春晖比喻母爱。","noTtsQ":false},{"id":"u6-10","unit":"u6","type":"日积月累","point":"U6-3 《游子吟》诗意理解","q":"《游子吟》中“意恐迟迟归”的“意恐”是什么意思？","opts":["故意害怕","心里担心","非常生气","一直盼望"],"ans":1,"exp":"“意恐”意思是“心里担心、唯恐”，写出了母亲一针一线密密缝衣时，担心儿子晚归、衣服破损的深情。","noTtsQ":false},{"id":"u6-11","unit":"u6","type":"日积月累","point":"U6-3 《游子吟》比喻手法","q":"“谁言寸草心，报得三春晖”中，“寸草”和“三春晖”分别比喻什么？","opts":["春天的草地；温暖的被子","离家的路途；家乡的春天","微小的孝心；伟大的母爱","细小的针线；洁白的衣裳"],"ans":2,"exp":"诗人把子女微薄的孝心比作“寸草”，把母亲无私博大的恩情比作春天温暖的阳光（三春晖）。","noTtsQ":false},{"id":"u6-12","unit":"u6","type":"课文要点","point":"U6-4 《慈母情深》细节描写","q":"梁晓声《慈母情深》中，反复写“背直起来了，我的母亲。转过身来了，我的母亲。褐色的口罩上方，一对眼神疲惫的眼睛吃惊地望着我，我的母亲的眼睛……”这样反复写的作用是？","opts":["说明车间光线太暗，作者没认出妈妈","说明作者年纪尚小，说话容易卡壳重复","表现母亲在车间干活的速度非常迅速","凸显母亲辛劳疲惫，表达“我”的心疼"],"ans":3,"exp":"三个“我的母亲”反复出现，像电影慢镜头一样定格了母亲疲惫瘦弱的身影，饱含儿子深沉的心疼。","noTtsQ":false},{"id":"u6-13","unit":"u6","type":"课文要点","point":"U6-4 《慈母情深》“鼻子一酸”","q":"《慈母情深》中，“我”拿到买《青年近卫军》的钱后，为什么没有买书而是给母亲买了一听水果罐头？","opts":["目睹母亲挣钱极度艰辛，心疼母亲","书店里已经卖完了《青年近卫军》","母亲要求他必须先买水果罐头","他突然觉得那本书不好看了"],"ans":0,"exp":"作者亲眼看到母亲在震耳欲聋的车间里拼命挣钱，却毫不犹豫塞给自己买书钱，内心充满愧疚与心疼。","noTtsQ":false},{"id":"u6-14","unit":"u6","type":"课文要点","point":"U6-4 《父爱之舟》线索与标题含义","q":"吴冠中《父爱之舟》以什么为线索串联起童年的多个难忘场景？题目为何叫“父爱之舟”？","opts":["以万花筒为线索；因为父亲亲手造过木船","以小渔船为线索；小船承载着深沉的父爱","以庙会为线索；因为父亲常带他划船游玩","以学费为线索；因为坐船求学花了不少钱"],"ans":1,"exp":"姑爹的小渔船多次载着“我”去求学，既是文章线索，又象征着父亲托举儿子走向人生彼岸的深沉之爱。","noTtsQ":false},{"id":"u6-15","unit":"u6","type":"课文要点","point":"U6-4 《航天员写给孩子的信》（2026新版新增）","q":"2026新版第六单元新增课文《航天员写给孩子的信》，作者是谁？是在什么任务出征前写下的？","opts":["杨利伟；神舟五号出征前","王亚平；神舟十三号出征前","刘洋；神舟十四号出征前","景海鹏；神舟九号出征前"],"ans":2,"exp":"这是中国首位女航天员刘洋在 2022 年神舟十四号出征前夕，在问天阁写给一双儿女的亲笔家书。","noTtsQ":false},{"id":"u6-16","unit":"u6","type":"课文要点","point":"U6-4 《航天员写给孩子的信》情感体会","q":"在《航天员写给孩子的信》中，妈妈为什么拒绝让孩子们到发射现场给自己送行？","opts":["发射场离家非常遥远，来回买不到车票","孩子们那天恰逢考试，实在请不了长假","怕发射现场人山人海，孩子不小心走丢","怕见孩子落泪心软，满含不舍与使命感"],"ans":3,"exp":"她既爱孩子、把孩子当成“软肋”与“铠甲”，又肩负国家航天使命，字里行间流露着细腻母爱与家国担当。","noTtsQ":false},{"id":"u6-17","unit":"u6","type":"课文要点","point":"U6-4 单元语文要素（场景与细节）","q":"第六单元的主题是“舐犊情深”，阅读本单元课文时重点要学会的方法是？","opts":["体会作者描写的场景、细节中蕴含的感情","背诵文中所有出现过的科学数据","对比不同朝代的历史背景资料","加快默读速度，跳过人物对话"],"ans":0,"exp":"第六单元语文要素是“体会作者描写的场景、细节中蕴含的感情”，如母亲掏皱毛票、父亲凑钱缴学费等。","noTtsQ":false},{"id":"u6-18","unit":"u6","type":"词句运用","point":"U6-5 课文结尾的特点（园地六）","q":"《父爱之舟》的结尾“……醒来，枕边一片湿”和开头“是昨夜梦中的经历吧”相呼应，这种写法叫？","opts":["总分总结构","首尾呼应","借景抒情","先抑后扬"],"ans":1,"exp":"开头由梦境引入，结尾从梦中醒来泪湿枕边，首尾呼应，余韵悠长，让对父亲的思念直击人心。","noTtsQ":false},{"id":"u6-19","unit":"u6","type":"词句运用","point":"U6-5 书信格式规范（习作：我想对您说）","q":"第六单元习作《我想对您说》常用书信格式写给父母，下列关于书信格式的说法错误的是？","opts":["称呼要顶格写，后面加冒号","正文每段开头空两格","署名和日期写在正文的左下方","祝颂语“此致”空两格，“敬礼”另起一行顶格"],"ans":2,"exp":"书信的署名和日期必须写在正文的“右下方”（先写署名，再在下一行写日期），不是左下方！","noTtsQ":false},{"id":"u6-20","unit":"u6","type":"词句运用","point":"U6-5 成语理解（舐犊情深）","q":"第六单元导语常用成语“舐犊情深”形容父母之爱，这个成语原本的意思是？","opts":["老鹰教小鹰展翅学飞的画面","燕子给雏鸟衔泥喂食的场景","骏马在草原上自由奔跑的样子","老牛舔小牛，比喻父母爱子女"],"ans":3,"exp":"“舐”（shì）是舔，“犊”（dú）是小牛，老牛舔小牛的毛，生动比喻父母对子女的深切疼爱。","noTtsQ":false},{"id":"u7-01","unit":"u7","type":"字音","point":"U7-1 易错字音（古诗三首/渔歌子）","q":"下列第七单元古诗词中的加点字，读音完全正确的一项是？","opts":["山居秋【暝】（míng）  【鳜】鱼肥（guì）","山居秋【暝】（mín）   【鳜】鱼肥（guì）","山居秋【暝】（míng）  【鳜】鱼肥（jué）","山居秋【暝】（mǐng）  【鳜】鱼肥（kuì）"],"ans":0,"exp":"秋暝（日落时分）读 míng（后鼻音二声）；鳜鱼读 guì（四声），青箬笠读 ruò lì。","noTtsQ":true},{"id":"u7-02","unit":"u7","type":"字音","point":"U7-1 易错字音（山居秋暝/早春）","q":"“竹喧归【浣】女”和“天街小雨润如【酥】”中，加点字的读音依次是？","opts":["wán、shū","huàn、sū","huàn、shū","wǎn、sū"],"ans":1,"exp":"浣女（洗衣服的姑娘）读 huàn（四声）；润如酥的“酥”是平舌音 sū（一声）。","noTtsQ":true},{"id":"u7-03","unit":"u7","type":"字音","point":"U7-1 易错字音（白鹭，2026移入七单元）","q":"郭沫若《白鹭》移入第七单元，下列加点字读音有误的一项是？","opts":["【嗜】好（shì）","镜【匣】（xiá）","清【澄】（dèng）","望【哨】（shào）"],"ans":2,"exp":"“清澄”形容水清明澄澈，读 chéng（二声），不读 dèng。","noTtsQ":true},{"id":"u7-04","unit":"u7","type":"字音","point":"U7-1 易错字音（第一场雪，2026新增）","q":"2026新版第21课峻青的《第一场雪》中，下列加点字读音有误的一项是？","opts":["【彤】云密布（tóng）","【瑞】雪兆丰年（ruì）","【簌】簌落下（sù）","【骤】然变冷（jù）"],"ans":3,"exp":"“骤然”指突然、忽然，读 zhòu（四声），不要误读成 jù。","noTtsQ":true},{"id":"u7-05","unit":"u7","type":"字形","point":"U7-2 易错字形（枫桥夜泊）","q":"默写张继《枫桥夜泊》，下列诗句中字形完全正确的一项是？","opts":["月落乌啼霜满天，江枫渔火对愁眠。","月落乌啼霜满天，江枫鱼火对愁眠。","姑苏城外寒山寺，夜半中声到客船。","月落鸟啼霜满天，江枫渔火对愁眠。"],"ans":0,"exp":"B 应为“渔火”（三点水），C 应为“钟声”（金字旁），D 应为“乌啼”（乌鸦，不是鸟）。","noTtsQ":false},{"id":"u7-06","unit":"u7","type":"字形","point":"U7-2 易错字形（早春呈水部张十八员外）","q":"2026新版第七单元新增古诗《早春呈水部张十八员外》中，字形完全正确的一句是？","opts":["天街小雨润如苏，草色遥看近却无。","最是一年春好处，绝胜烟柳满皇都。","天街小雨润如酥，草色摇看近却无。","最是一年春好处，决胜烟柳满皇都。"],"ans":1,"exp":"A 应为“润如酥”，C 应为“遥看”，D 应为“绝胜”（远远胜过，不是“决胜”）。","noTtsQ":false},{"id":"u7-07","unit":"u7","type":"字形","point":"U7-2 易错字形（白鹭）","q":"下列来自《白鹭》的词语中，书写完全正确的一项是？","opts":["精巧  配合  身断","适宜  白鹤  镜狭","嗜好  恩惠  悠然","忘哨  韵味  玻璃框"],"ans":2,"exp":"A 应为“身段”，B 应为“镜匣”，D 应为“望哨”；C 项全对。","noTtsQ":false},{"id":"u7-08","unit":"u7","type":"字形","point":"U7-2 易错字形（渔歌子）","q":"唐代张志和《渔歌子》中“青____，绿____，斜风细雨不须归。”横线处写法正确的是？","opts":["若笠；衰衣","箬笠；衰衣","若笠；蓑衣","箬笠；蓑衣"],"ans":3,"exp":"“箬笠”（竹字头，竹叶竹篾编的斗笠）和“蓑衣”（草字头，草编的雨衣），偏旁都藏着制作材料！","noTtsQ":false},{"id":"u7-09","unit":"u7","type":"古诗文","point":"U7-3 《山居秋暝》动静结合","q":"王维《山居秋暝》中，“明月松间照，清泉石上流”两句诗的写法妙在何处？","opts":["一静一动，以动衬静，显出山林清幽","全是静态描写，表现秋夜寂寞凄凉","运用夸张手法，写瀑布从天而降","借物喻人，赞美松树不怕寒冷"],"ans":0,"exp":"“明月松间照”是静景，“清泉石上流”是动景，动静结合把雨后秋山的清幽写得如画一般。","noTtsQ":false},{"id":"u7-10","unit":"u7","type":"古诗文","point":"U7-3 《早春呈水部张十八员外》诗意理解","q":"韩愈《早春呈水部张十八员外》中，“草色遥看近却无”写出了早春小草怎样的特点？","opts":["小草长得枝繁叶茂，到处郁郁葱葱","小草刚发芽，远望淡绿、近看稀疏","连绵大雨冲刷过后，草地变得光秃秃","清晨雾气太重，走近反而看不清小草"],"ans":1,"exp":"初春草芽细嫩稀疏，远远望去连成一片浅绿，走近细看却稀稀拉拉几乎看不见，写活了早春生机。","noTtsQ":false},{"id":"u7-11","unit":"u7","type":"古诗文","point":"U7-3 《枫桥夜泊》情感把握","q":"张继《枫桥夜泊》全诗紧扣一个“____”字，写出了诗人秋夜泊船苏州城外的孤寂心情。","opts":["霜","眠","愁","钟"],"ans":2,"exp":"“江枫渔火对愁眠”中的“愁”字是全诗诗眼，月落、乌啼、寒霜、钟声全都烘托着客居他乡的孤愁。","noTtsQ":false},{"id":"u7-12","unit":"u7","type":"日积月累","point":"U7-3 《渔歌子》词意理解","q":"《渔歌子》结尾“斜风细雨不须归”中，渔翁为什么在斜风细雨里也“不须归”？","opts":["因为风太大，小船划不回岸边","因为他一条鱼都还没有钓到","因为天色太早，家里还没有做饭","因为他沉醉在江南春景中，流连忘返"],"ans":3,"exp":"白鹭飞、桃花开、鳜鱼肥，渔翁完全陶醉在诗情画意的江南春色和垂钓乐趣里，不愿归去。","noTtsQ":false},{"id":"u7-13","unit":"u7","type":"课文要点","point":"U7-4 《白鹭》必背原文与结构","q":"郭沫若《白鹭》开头说“白鹭是一首精巧的诗”，结尾又说它是？","opts":["一首韵在骨子里的散文诗","一幅画在宣纸上的水墨画","一支唱在田野里的田园歌","一颗挂在天边上的启明星"],"ans":0,"exp":"《白鹭》全文必背！开头“精巧的诗”与结尾“实在是一首诗，一首韵在骨子里的散文诗”首尾呼应。","noTtsQ":false},{"id":"u7-14","unit":"u7","type":"课文要点","point":"U7-4 《白鹭》三幅优美画面","q":"《白鹭》第 6—8 自然段为我们描绘了三幅优美的画面，它们依次是？","opts":["雪中觅食图、月下高歌图、湖面戏水图","水田钓鱼图、枝头闲立图、黄昏低飞图","荷塘嬉戏图、松间栖息图、清晨展翅图","江畔捉鱼图、竹林漫步图、晴空高飞图"],"ans":1,"exp":"第6段清水田钓鱼、第7段晴天清晨立于小树绝顶、第8段黄昏空中低飞，这三幅图是考试高频题。","noTtsQ":false},{"id":"u7-15","unit":"u7","type":"课文要点","point":"U7-4 《白鹭》名句默写","q":"《白鹭》赞美白鹭体态匀称精巧：“____，减之一分则嫌短，素之一忽则嫌白，黛之一忽则嫌黑。”横线处应填？","opts":["加之一分则嫌高","长之一寸则嫌粗","增之一分则嫌长","多之一毫则嫌长"],"ans":2,"exp":"原句为“增之一分则嫌长，减之一分则嫌短，素之一忽则嫌白，黛之一忽则嫌黑”，赞美白鹭匀称精巧。","noTtsQ":false},{"id":"u7-16","unit":"u7","type":"课文要点","point":"U7-4 《第一场雪》（2026新版新增）写作顺序","q":"峻青的《第一场雪》是按什么顺序来写胶东半岛这场大雪的？","opts":["按空间顺序由南向北依次介绍","按人物对话推动故事情节发展","按先写结果再写原因的倒叙法","按雪前、雪中、雪后的时间顺序"],"ans":3,"exp":"课文按时间顺序写下雪前骤冷阴沉、下雪时大雪纷飞、下雪后万里江山粉妆玉砌，最后引出“瑞雪兆丰年”。","noTtsQ":false},{"id":"u7-17","unit":"u7","type":"课文要点","point":"U7-4 《第一场雪》农谚含义","q":"《第一场雪》中引用了农谚“冬天麦盖三层被，来年枕着馒头睡”，这句话说明了什么？","opts":["大雪保暖麦苗又冻死害虫，预示丰收","冬天下雪气温很低，要盖厚棉被保暖","雪后农活减少，农民可以安心休息了","冬天应该用稻草给麦苗盖上三层保护"],"ans":0,"exp":"这就是“瑞雪兆丰年”的道理：厚雪像棉被保护越冬麦苗，化雪后又能滋润土壤、冻死越冬害虫。","noTtsQ":false},{"id":"u7-18","unit":"u7","type":"词句运用","point":"U7-5 静态描写 vs 动态描写（语文要素）","q":"第七单元核心语文要素是“初步体会课文中的静态描写和动态描写”。下列句子属于动态描写的是？","opts":["雪后的松柏上挂满了毛茸茸、亮晶晶的银条儿。","孩子们在雪地里堆雪人、掷雪球，欢笑声震落了枝头的雪。","白鹭站立在小树的绝顶，看来像是不安稳，而它却很悠然。","月亮升起来了，月光照在平静的湖面上，像一面银镜。"],"ans":1,"exp":"B 项通过“堆、掷、欢笑、震落”等动作写出了雪后活泼热闹的动态画面，其余三项侧重静态画面。","noTtsQ":false},{"id":"u7-19","unit":"u7","type":"词句运用","point":"U7-5 把画面写具体（园地七）","q":"把“夕阳西下，乌鸦归巢”写具体，下面哪一句运用了恰当的动态描写，画面最生动？","opts":["太阳落山了，很多乌鸦都飞回了树林里。","傍晚天色渐渐暗了下来，树林显得很安静。","夕阳斜照西山时，成群的乌鸦急急匆匆地朝巢里飞去。","夕阳把云朵染成橘红色，远处的山峰静静矗立着。"],"ans":2,"exp":"C 项补充了光线、数量、情态（急急匆匆）和去向，用动态描写让画面立体生动起来。","noTtsQ":false},{"id":"u7-20","unit":"u7","type":"古诗文","point":"U7-5 四季古诗归类","q":"第七单元课内和园地的四首古诗词中，描写“春天”景色的两首是？","opts":["《山居秋暝》《枫桥夜泊》","《山居秋暝》《渔歌子》","《枫桥夜泊》《早春呈水部张十八员外》","《早春呈水部张十八员外》《渔歌子》"],"ans":3,"exp":"《早春呈水部张十八员外》写早春细雨草色，《渔歌子》写桃花流水春景；《山居秋暝》《枫桥夜泊》写秋天。","noTtsQ":false},{"id":"u8-01","unit":"u8","type":"字音","point":"U8-1 易错字音（古人谈读书）","q":"《古人谈读书》中，“默而【识】之”和“敏而【好】学”里的加点字读音依次是？","opts":["zhì、hào","shí、hào","zhì、hǎo","shí、hǎo"],"ans":0,"exp":"期末超高频必考点！“默而识之”的“识”意为记住，读 zhì；“好学”的“好”意为喜爱，读 hào。","noTtsQ":true},{"id":"u8-02","unit":"u8","type":"字音","point":"U8-1 易错字音（古人谈读书）","q":"“知之为知之，不知为不知，是知也。”句中最后一个“知”的读音和意思是？","opts":["zhī；知道，了解","zhì；同“智”，智慧","zhì；知识，学问","zhī；认识，结识"],"ans":1,"exp":"最后一个“知”是通假字，同“智”，读 zhì，意思是“智慧”。","noTtsQ":true},{"id":"u8-03","unit":"u8","type":"字音","point":"U8-1 多音字辨析（忆读书）","q":"冰心《忆读书》中，“水浒【传】、一知半【解】、【着】迷、美【差】”加点字读音完全正确的是？","opts":["chuán、jiě、zháo、chāi","zhuàn、jiě、zhe、chà","zhuàn、jiě、zháo、chāi","zhuàn、jiè、zháo、chā"],"ans":2,"exp":"《水浒传》读 zhuàn（传记），着迷读 zháo，美差读 chāi（差事）。","noTtsQ":true},{"id":"u8-04","unit":"u8","type":"字音","point":"U8-1 易错字音（走遍天下书为侣）","q":"2026新版第25课《走遍天下书为侣》中，下列加点字读音有误的一项是？","opts":["伴【侣】（lǚ）","【娱】乐（yú）","【编】织（biān）","毫不犹【豫】（yú）"],"ans":3,"exp":"“毫不犹豫”的“豫”读 yù（四声），不读二声 yú。","noTtsQ":true},{"id":"u8-05","unit":"u8","type":"字形","point":"U8-2 易错字形（古人谈读书）","q":"默写《古人谈读书》，下列句子中字形完全没有错误的一项是？","opts":["敏而好学，不耻下问。","默而识之，学而不压，诲人不倦。","余常谓读书有三到，谓心到、眼到、口到。","心不在此，则眼不看仔细，心眼即不专一。"],"ans":0,"exp":"B 应为“学而不厌”，C 应为“余尝谓”（曾经），D 应为“既不专一”。","noTtsQ":false},{"id":"u8-06","unit":"u8","type":"字形","point":"U8-2 易错字形（忆读书）","q":"下列来自《忆读书》的词语中，书写完全正确的一项是？","opts":["津津有味  一知半解  兴王盛衰","津津有味  索然无味  栩栩如生","风花雪月  自作多清  质朴","真情实感  无病呻吟  舅副"],"ans":1,"exp":"A 应为“兴亡盛衰”，C 应为“自作多情”，D 应为“舅父”；只有 B 全对。","noTtsQ":false},{"id":"u8-07","unit":"u8","type":"字形","point":"U8-2 易错字形（观书有感）","q":"朱熹《观书有感》中“半亩方塘一____开，天光云影共____。”横线处正确的字依次是？","opts":["镜；徘徊","鉴；排徊","鉴；徘徊","签；徘徊"],"ans":2,"exp":"“一鉴开”的“鉴”指镜子，“徘徊”两个字都是双人旁，表示来回走动或云影闪动。","noTtsQ":false},{"id":"u8-08","unit":"u8","type":"字形","point":"U8-2 易错字形（诲人不倦）","q":"老师总是不辞辛劳、（huì rén bù juàn）地教导我们。括号里字形完全正确的是？","opts":["悔人不倦","诲人不卷","悔人不卷","诲人不倦"],"ans":3,"exp":"“诲”是言字旁，指用言语教导（“悔”是后悔）；“倦”是单人旁，指疲倦。","noTtsQ":false},{"id":"u8-09","unit":"u8","type":"古诗文","point":"U8-3 《古人谈读书》文言词义","q":"“敏而好学，不耻下问”中，“不耻下问”的意思是？","opts":["不以向不如自己的人请教为耻辱","不好意思向老师和长辈提问","只向比自己地位高的人请教","读书时遇到问题不要问别人"],"ans":0,"exp":"“耻”是以……为耻，“下问”是向地位或学问不如自己的人请教，鼓励虚心求学。","noTtsQ":false},{"id":"u8-10","unit":"u8","type":"古诗文","point":"U8-3 《古人谈读书》朱熹“三到”","q":"宋代朱熹认为读书有“三到”——心到、眼到、口到，他认为其中最关键的是哪一到？","opts":["眼到最急","心到最急","口到最急","三到一样"],"ans":1,"exp":"原文明确说：“三到之中，心到最急。心既到矣，眼口岂不到乎？”（急：要紧、重要）。","noTtsQ":false},{"id":"u8-11","unit":"u8","type":"日积月累","point":"U8-3 《观书有感·其一》默写与哲理","q":"2026新版园地八保留《观书有感》（其一），其中揭示“只有不断读书吸收新知识，思想才能永远鲜活”的名句是？","opts":["半亩方塘一鉴开，天光云影共徘徊。","盛年不重来，一日难再晨。","问渠那得清如许？为有源头活水来。","敏而好学，不耻下问。"],"ans":2,"exp":"“问渠那得清如许？为有源头活水来”以方塘比喻人的心智，以活水比喻不断阅读汲取新知。","noTtsQ":false},{"id":"u8-12","unit":"u8","type":"古诗文","point":"U8-3 《古人谈读书》文言词义（尝/漫浪）","q":"朱熹说“却只漫浪诵读，决不能记，记亦不能久也。”句中“漫浪”的意思是？","opts":["大声朗读","浪漫优美","慢慢背诵","随意、不专心"],"ans":3,"exp":"“漫浪”指随随便便、心不在焉地读，不专心就记不住，记住了也很快忘掉。","noTtsQ":false},{"id":"u8-13","unit":"u8","type":"课文要点","point":"U8-4 《忆读书》冰心九字箴言","q":"冰心奶奶在《忆读书》结尾给少年儿童写下了九个字的读书寄语，这九个字是？","opts":["读书好，多读书，读好书。","好读书，读好书，会读书。","爱读书，勤读书，多笔记。","多读书，读好书，用好书。"],"ans":0,"exp":"冰心总结自己一生读书体会，凝练成九字名言：“读书好，多读书，读好书。”","noTtsQ":false},{"id":"u8-14","unit":"u8","type":"课文要点","point":"U8-4 《忆读书》好书标准","q":"根据《忆读书》，冰心认为什么样的书才算“好书”？","opts":["篇幅简短、插图精美且不用动脑的书","人物生动、带着真情实感、质朴的书","辞藻华丽、满篇生僻词让人难懂的书","只讲打仗场面、不写人物心理的书"],"ans":1,"exp":"冰心反对无病呻吟、堆砌辞藻，称赞能引发真情实感、人物生动、质朴浅显、给人启发的好书。","noTtsQ":false},{"id":"u8-15","unit":"u8","type":"课文要点","point":"U8-4 《走遍天下书为侣》（2026新版新增）","q":"2026新版编入第八单元的《走遍天下书为侣》（作者尤安·艾肯）中，作者假设独自环游世界只能带一样东西，她毫不犹豫选择带？","opts":["一架照相机","一只小提琴","一本书","一张世界地图"],"ans":2,"exp":"作者把一本书比作朋友、比作家，反复阅读百读不厌，每次读都能发现新东西。","noTtsQ":false},{"id":"u8-16","unit":"u8","type":"课文要点","point":"U8-4 《走遍天下书为侣》反复读书法","q":"在《走遍天下书为侣》中，作者认为把一本喜欢的书反复读一百遍也不会厌烦，她的读书步骤不包括？","opts":["先思考故事中的人为什么这样做","在脑海里继续把这个故事编下去","回过头来品味自己最欣赏的片段","把整本书从头到尾一字不差抄十遍"],"ans":3,"exp":"作者的方法是思考人物、续编故事、品味片段、思考作者写法、联系自己生活，而不是机械死抄。","noTtsQ":false},{"id":"u8-17","unit":"u8","type":"课文要点","point":"U8-4 单元语文要素（梳理信息）","q":"第八单元阅读《忆读书》等文章，教我们“阅读时注意梳理信息，把握内容要点”，最有效的方法是？","opts":["分条列出或借助表格整理作者的读书经历与观点","只看文章第一段和最后一段，中间段落直接略过","把自己最喜欢的优美句子反复大声朗读三五遍","把课文里所有出现过的成语全部抄写到笔记本上"],"ans":0,"exp":"面对信息量大的课文，通过圈画关键词、分条罗列或画表格梳理信息，能快速把握核心要点。","noTtsQ":false},{"id":"u8-18","unit":"u8","type":"词句运用","point":"U8-5 欧阳询楷书特点（园地八·书写提示）","q":"语文园地八“书写提示”介绍了初唐著名书法家欧阳询的楷书作品《九成宫醴泉铭》，其用笔和结构特点是？","opts":["笔画圆润肥厚，整体结构十分松散","用笔方整刚劲，结构平正端庄严谨","龙飞凤舞飘逸，擅长连笔疾书狂草","笔画粗细随意，字形歪斜追求奇险"],"ans":1,"exp":"欧阳询楷书被称为“欧体”，以用笔方整、笔力刚劲、结构严谨著称，是小学生练楷书的绝佳范本。","noTtsQ":false},{"id":"u8-19","unit":"u8","type":"词句运用","point":"U8-5 句子排序逻辑（园地八）","q":"把下面三句话排成一段连贯的话，最合理的顺序是？①阅读是什么？是吸收。②把脑子里的东西拿出来，让人家知道，或者用嘴说，或者用笔写。③好像每天吃饭吸收营养一样，阅读就是吸收精神上的营养。","opts":["②①③","③①②","①③②","①②③"],"ans":2,"exp":"这是语文园地八经典排序题（叶圣陶名言）：先设问点题①，再紧承“吸收”打比方解释③，最后过渡到“拿出来（说与写）”②。","noTtsQ":false},{"id":"u8-20","unit":"u8","type":"词句运用","point":"U8-5 把书比喻得生动贴切（园地八）","q":"语文园地八练习用比喻把“书”写活，下列句子中运用了比喻修辞的一项是？","opts":["我每天晚上放学后都会坚持读书半小时。","冰心七岁就开始读《三国演义》等名著。","我觉得读有趣的故事书比看电视有意思多了。","一本你喜爱的书就是一位相伴左右的好朋友。"],"ans":3,"exp":"D 项把喜爱的书比喻成“相伴左右的好朋友”，运用了比喻修辞，写出了书的亲切。","noTtsQ":false}];
+  </script>
+  <script>(function () {
+  'use strict';
+
+  const STORAGE_KEY = 'witch_potion_yuwen_g5a_2026_v1';
+
+  const UNITS = [
+    { id: 'u1', badge: '第一单元', title: '一花一鸟总关情', lessons: '桂花雨 · 落花生 · 珍珠鸟 · 动物成语' },
+    { id: 'u2', badge: '第二单元', title: '提高阅读速度', lessons: '地道战 · 将相和 · 猎豹 · 诺曼底号 · 惜时名言' },
+    { id: 'u3', badge: '第三单元', title: '民间故事', lessons: '猎人海力布 · 牛郎织女 · 乞巧 · 俗语成语' },
+    { id: 'u4', badge: '第四单元', title: '爱国情怀', lessons: '古诗三首 · 少年中国说 · 圆明园 · 梅兰芳' },
+    { id: 'u5', badge: '第五单元', title: '说明文单元', lessons: '太阳 · 金字塔 · 说明方法与语言准确性' },
+    { id: 'u6', badge: '第六单元', title: '舐犊情深', lessons: '慈母情深 · 父爱之舟 · 航天员的信 · 游子吟' },
+    { id: 'u7', badge: '第七单元', title: '四时景物皆成趣', lessons: '古诗三首(含早春) · 第一场雪 · 白鹭 · 渔歌子' },
+    { id: 'u8', badge: '第八单元', title: '读书明智', lessons: '古人谈读书 · 忆读书 · 走遍天下书为侣 · 观书有感' },
+    { id: 'all', badge: '期末冲刺', title: '全册 8 单元综合混刷', lessons: '随机抽取全书未掌握高频考点，模拟期末', special: true },
+    { id: 'wrong', badge: '错题专攻', title: '小本本错题专属局', lessons: '专挑之前做错的题，逐一消灭薄弱项', wrongCard: true }
+  ];
+
+  const POTION_PALETTES = [
+    { liquid: '#ff6b9d', dark: '#db2777', glow: '#fbcfe8', name: '草莓星光' },
+    { liquid: '#38bdf8', dark: '#0284c7', glow: '#bae6fd', name: '海盐气泡' },
+    { liquid: '#a78bfa', dark: '#7c3aed', glow: '#ddd6fe', name: '紫罗兰雾' },
+    { liquid: '#34d399', dark: '#059669', glow: '#a7f3d0', name: '青柠薄荷' },
+    { liquid: '#fbbf24', dark: '#d97706', glow: '#fde68a', name: '蜂蜜月光' },
+    { liquid: '#fb7185', dark: '#e11d48', glow: '#fecdd3', name: '石榴微光' },
+    { liquid: '#2dd4bf', dark: '#0d9488', glow: '#99f6e4', name: '翡翠露珠' },
+    { liquid: '#f97316', dark: '#c2410c', glow: '#fed7aa', name: '橘子晚霞' },
+    { liquid: '#818cf8', dark: '#4f46e5', glow: '#c7d2fe', name: '蓝莓银河' },
+    { liquid: '#ec4899', dark: '#be185d', glow: '#f9a8d4', name: '玫瑰糖浆' }
+  ];
+
+  // --- Persistence ---
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return {
+          mastered: parsed.mastered || {},
+          wrongMap: parsed.wrongMap || {},
+          customQuestions: Array.isArray(parsed.customQuestions) ? parsed.customQuestions : [],
+          soundOn: parsed.soundOn !== false,
+          timerOn: parsed.timerOn !== false,
+          autoTts: !!parsed.autoTts,
+          totalRounds: parsed.totalRounds || 0
+        };
+      }
+    } catch (e) {}
+    return {
+      mastered: {},
+      wrongMap: {},
+      customQuestions: [],
+      soundOn: true,
+      timerOn: true,
+      autoTts: false,
+      totalRounds: 0
+    };
+  }
+
+  let store = loadState();
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (e) {}
+  }
+
+  function getAllQuestions() {
+    return (window.__BUILT_IN_QUESTIONS__ || []).concat(store.customQuestions || []);
+  }
+
+  // --- Audio & Speech ---
+  let audioCtx = null;
+  function playTone(notes) {
+    if (!store.soundOn) return;
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
+      notes.forEach(([freq, start, dur, type, vol]) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type || 'sine';
+        osc.frequency.setValueAtTime(freq, now + start);
+        gain.gain.setValueAtTime(0.001, now + start);
+        gain.gain.exponentialRampToValueAtTime(vol || 0.14, now + start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + start);
+        osc.stop(now + start + dur + 0.02);
+      });
+    } catch (e) {}
+  }
+
+  const SFX = {
+    open: () => playTone([[520, 0, 0.09, 'triangle', 0.12], [680, 0.06, 0.12, 'sine', 0.12]]),
+    sweet: () => playTone([[523, 0, 0.12, 'sine', 0.14], [659, 0.09, 0.14, 'sine', 0.14], [784, 0.18, 0.22, 'sine', 0.15]]),
+    detox: () => playTone([[523, 0, 0.1, 'triangle', 0.14], [659, 0.08, 0.1, 'triangle', 0.14], [784, 0.16, 0.12, 'triangle', 0.15], [1046, 0.25, 0.28, 'sine', 0.16]]),
+    safeMiss: () => playTone([[392, 0, 0.12, 'sine', 0.11], [349, 0.11, 0.18, 'sine', 0.1]]),
+    poison: () => playTone([[310, 0, 0.14, 'sawtooth', 0.08], [233, 0.13, 0.22, 'sawtooth', 0.08], [185, 0.28, 0.26, 'triangle', 0.1]]),
+    finish: () => playTone([[523, 0, 0.12], [659, 0.1, 0.12], [784, 0.2, 0.14], [1046, 0.32, 0.34]])
+  };
+
+  function speakZh(text) {
+    if (!('speechSynthesis' in window) || !text) return;
+    try {
+      window.speechSynthesis.cancel();
+      const clean = text.replace(/【|】/g, '').replace(/____/g, '，横线处，').replace(/□/g, '，方框处，');
+      const u = new SpeechSynthesisUtterance(clean);
+      u.lang = 'zh-CN';
+      u.rate = 0.94;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+
+  function stopSpeak() {
+    if ('speechSynthesis' in window) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+  }
+
+  // --- Rich Text & SVG Potion Renderer ---
+  function escapeHtml(s) {
+    return String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderRichText(s) {
+    return escapeHtml(s).replace(/【([^】]+)】/g, '<span class="em-dot">$1</span>');
+  }
+
+  function potionSvg(idx, state) {
+    const p = POTION_PALETTES[idx % POTION_PALETTES.length];
+    const shape = idx % 3;
+    const isOpened = state && state !== 'closed';
+    const fillCol = state === 'poison' ? '#e11d48' : state === 'detox' ? '#10b981' : state === 'sweet' ? '#34d399' : state === 'safe' ? '#fb923c' : p.liquid;
+    const darkCol = state === 'poison' ? '#9f1239' : state === 'detox' ? '#047857' : state === 'sweet' ? '#059669' : state === 'safe' ? '#c2410c' : p.dark;
+    const liquidLevel = isOpened ? 66 : 44;
+
+    let bodyPath = '';
+    if (shape === 0) {
+      bodyPath = 'M30 28 L30 38 C16 44 12 58 14 72 C16 84 26 90 40 90 C54 90 64 84 66 72 C68 58 64 44 50 38 L50 28 Z';
+    } else if (shape === 1) {
+      bodyPath = 'M31 28 L31 39 L15 73 C12 81 18 90 28 90 L52 90 C62 90 68 81 65 73 L49 39 L49 28 Z';
+    } else {
+      bodyPath = 'M30 28 L30 37 L18 47 C13 52 13 60 15 74 C17 85 26 90 40 90 C54 90 63 85 65 74 C67 60 67 52 62 47 L50 37 L50 28 Z';
+    }
+
+    const clipId = 'pc_' + idx + '_' + Math.random().toString(36).slice(2, 6);
+    const badgeIcon = state === 'poison' ? '☠️' : state === 'detox' ? '✨' : state === 'sweet' ? '🍬' : state === 'safe' ? '😅' : '';
+
+    return `
+      <svg class="potion-svg" viewBox="0 0 80 98" aria-hidden="true">
+        <defs>
+          <clipPath id="${clipId}"><path d="${bodyPath}"/></clipPath>
+        </defs>
+        <rect x="31" y="10" width="18" height="14" rx="4" fill="#d9a066" stroke="#925e2c" stroke-width="2"/>
+        <rect x="27" y="22" width="26" height="7" rx="3.5" fill="#f3eefc" stroke="#9b89b8" stroke-width="2"/>
+        <path d="${bodyPath}" fill="#ffffff" fill-opacity="0.72" stroke="#8a78a8" stroke-width="2.6"/>
+        <g clip-path="url(#${clipId})">
+          <rect x="8" y="${liquidLevel}" width="64" height="54" fill="${fillCol}" opacity="0.88"/>
+          <ellipse cx="40" cy="${liquidLevel}" rx="28" ry="5" fill="${darkCol}" opacity="0.35"/>
+          <circle cx="30" cy="${liquidLevel + 16}" r="3.5" fill="#ffffff" opacity="0.55"/>
+          <circle cx="48" cy="${liquidLevel + 24}" r="2.5" fill="#ffffff" opacity="0.5"/>
+          <circle cx="38" cy="${liquidLevel + 32}" r="2" fill="#ffffff" opacity="0.45"/>
+        </g>
+        <path d="M24 52 C21 60 22 72 27 79" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+        ${badgeIcon ? `<text x="40" y="70" text-anchor="middle" font-size="22">${badgeIcon}</text>` : ''}
+      </svg>`;
+  }
+
+  // --- App Runtime State ---
+  let config = {
+    players: 1,
+    bottles: 10,
+    poisons: 3,
+    unitId: 'u1'
+  };
+
+  let game = null;
+  let activeBottleIdx = null;
+  let timerHandle = null;
+  let timerRemain = 25;
+  let lastViewBeforeParent = 'viewStart';
+
+  // --- View Router ---
+  function showView(viewId) {
+    stopSpeak();
+    clearTimer();
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById(viewId).classList.add('active');
+    document.getElementById('btnSetupTop').style.display = (viewId === 'viewGame' || viewId === 'viewSummary') ? '' : 'none';
+    if (viewId === 'viewSetup') renderUnitGrid();
+    if (viewId === 'viewParent') renderParentDashboard();
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  // --- Setup Rendering ---
+  function getWrongIds() {
+    return Object.keys(store.wrongMap).filter(id => store.wrongMap[id] && !store.wrongMap[id].resolved);
+  }
+
+  function renderUnitGrid() {
+    const allQ = getAllQuestions();
+    const wrongIds = getWrongIds();
+    const grid = document.getElementById('unitGrid');
+    grid.innerHTML = '';
+
+    UNITS.forEach(u => {
+      let pool = [];
+      if (u.id === 'all') pool = allQ;
+      else if (u.id === 'wrong') pool = allQ.filter(q => wrongIds.includes(q.id));
+      else pool = allQ.filter(q => q.unit === u.id);
+
+      const masteredCount = pool.filter(q => store.mastered[q.id]).length;
+      const pct = pool.length ? Math.round((masteredCount / pool.length) * 100) : 0;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'unit-card' + (config.unitId === u.id ? ' selected' : '');
+      const badgeCls = u.special ? ' special' : u.wrongCard ? ' wrong' : '';
+      const countText = u.id === 'wrong'
+        ? (pool.length ? `待攻克 ${pool.length} 题` : '暂无错题，太棒了')
+        : `已掌握 ${masteredCount}/${pool.length} 题`;
+
+      btn.innerHTML = `
+        <div class="unit-card-head">
+          <span class="unit-badge${badgeCls}">${u.badge}</span>
+          <span style="font-size:12px; font-weight:700; color:var(--ink-muted);">${pool.length} 题</span>
+        </div>
+        <div class="unit-title">${u.title}</div>
+        <div class="unit-lessons">${u.lessons}</div>
+        <div class="unit-meta"><span>${countText}</span><span>${u.id === 'wrong' ? '' : pct + '%'}</span></div>
+        ${u.id === 'wrong' ? '' : `<div class="mini-bar"><span style="width:${pct}%"></span></div>`}
+      `;
+      btn.addEventListener('click', () => {
+        config.unitId = u.id;
+        renderUnitGrid();
+      });
+      grid.appendChild(btn);
+    });
+  }
+
+  // --- Start a Round ---
+  function pickQuestionsForRound(unitId, count, explicitPool) {
+    const allQ = getAllQuestions();
+    let pool = [];
+    if (explicitPool && explicitPool.length) {
+      pool = explicitPool.slice();
+    } else if (unitId === 'all') {
+      pool = allQ.slice();
+    } else if (unitId === 'wrong') {
+      const wids = getWrongIds();
+      pool = allQ.filter(q => wids.includes(q.id));
+      if (!pool.length) return [];
+    } else {
+      pool = allQ.filter(q => q.unit === unitId);
+    }
+
+    // Prioritize unmastered questions so a unit can be completed across rounds without repeats
+    const unmastered = shuffle(pool.filter(q => !store.mastered[q.id]));
+    const mastered = shuffle(pool.filter(q => store.mastered[q.id]));
+    const ordered = unmastered.concat(mastered);
+
+    // Shuffle options inside each picked question so letter positions can't be memorized
+    return ordered.slice(0, Math.min(count, ordered.length)).map(q => {
+      const indexed = q.opts.map((text, i) => ({ text, isAns: i === q.ans }));
+      const mixed = shuffle(indexed);
+      return {
+        ...q,
+        displayOpts: mixed.map(x => x.text),
+        displayAns: mixed.findIndex(x => x.isAns)
+      };
+    });
+  }
+
+  function startRound(explicitPool, customTitle) {
+    const picked = pickQuestionsForRound(config.unitId, config.bottles, explicitPool);
+    if (!picked.length) {
+      alert('目前小本本里还没有错题哦！先去选一个单元玩一局吧。');
+      return;
+    }
+
+    const actualCount = picked.length;
+    const poisonCount = Math.min(config.poisons, Math.max(1, Math.floor(actualCount * 0.35)));
+    const poisonIndices = new Set(shuffle([...Array(actualCount).keys()]).slice(0, poisonCount));
+
+    const unitObj = UNITS.find(u => u.id === config.unitId);
+    const players = config.players === 2
+      ? [{ name: '小巫师（孩子）', hp: 3 }, { name: '搭档（家长）', hp: 3 }]
+      : [{ name: '小巫师', hp: 3 }];
+
+    game = {
+      unitTitle: customTitle || (unitObj ? `${unitObj.badge} · ${unitObj.title}` : '语文复习'),
+      players,
+      turn: 0,
+      bottles: picked.map((q, idx) => ({
+        idx,
+        q,
+        isPoison: poisonIndices.has(idx),
+        state: 'closed', // closed | sweet | detox | safe | poison
+        answeredCorrect: null,
+        pickedText: ''
+      })),
+      opened: 0,
+      correctCount: 0,
+      detoxCount: 0,
+      wrongItems: [],
+      isWrongRetry: !!(explicitPool && explicitPool.length)
+    };
+
+    showView('viewGame');
+    renderGameBoard();
+  }
+
+  function renderHearts(hp) {
+    let html = '';
+    for (let i = 0; i < 3; i++) {
+      html += `<span class="${i < hp ? '' : 'heart-lost'}">❤️</span>`;
+    }
+    return html;
+  }
+
+  function renderGameBoard() {
+    if (!game) return;
+    const hud = document.getElementById('playersHud');
+    hud.innerHTML = game.players.map((pl, idx) => `
+      <div class="player-chip ${idx === game.turn ? 'turn' : ''}">
+        <span class="player-name">${pl.name}</span>
+        <span class="hearts" aria-label="血量 ${pl.hp} 滴">${renderHearts(pl.hp)}</span>
+      </div>
+    `).join('');
+
+    document.getElementById('hudUnit').textContent = game.unitTitle;
+    document.getElementById('hudProgress').textContent = `进度 ${game.opened}/${game.bottles.length}`;
+    document.getElementById('hudDetox').textContent = `解毒 ${game.detoxCount} 瓶`;
+
+    const curPlayer = game.players[game.turn];
+    const remaining = game.bottles.length - game.opened;
+    document.getElementById('shelfHint').textContent = remaining > 0
+      ? (game.players.length === 2 ? `轮到【${curPlayer.name}】选一瓶药水（还剩 ${remaining} 瓶）` : `挑一瓶顺眼的药水点开吧！（还剩 ${remaining} 瓶）`)
+      : '全部药水喝完啦！';
+
+    const grid = document.getElementById('potionGrid');
+    grid.className = 'potion-grid' + (game.bottles.length <= 6 ? ' count-6' : '');
+    grid.innerHTML = '';
+
+    game.bottles.forEach((b, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      const stateCls = b.state === 'closed' ? '' : ' opened-' + b.state;
+      btn.className = 'potion-slot' + stateCls;
+      btn.disabled = b.state !== 'closed';
+      const label = b.state === 'closed'
+        ? POTION_PALETTES[i % POTION_PALETTES.length].name
+        : b.state === 'detox' ? '解毒成功！'
+        : b.state === 'sweet' ? '甜甜喝下'
+        : b.state === 'safe' ? '虚惊一场'
+        : '踩中毒药';
+
+      btn.innerHTML = `
+        <span class="potion-num">${i + 1}</span>
+        ${potionSvg(i, b.state)}
+        <span class="potion-label">${label}</span>
+      `;
+      if (b.state === 'closed') {
+        btn.addEventListener('click', () => openBottle(i));
+      }
+      grid.appendChild(btn);
+    });
+  }
+
+  // --- Quiz Modal Logic ---
+  function clearTimer() {
+    if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+  }
+
+  function openBottle(idx) {
+    if (!game || game.bottles[idx].state !== 'closed') return;
+    activeBottleIdx = idx;
+    const bottle = game.bottles[idx];
+    const q = bottle.q;
+    SFX.open();
+
+    document.getElementById('qBottleTag').textContent = `第 ${idx + 1} 瓶药水`;
+    document.getElementById('qTypeTag').textContent = q.type;
+    document.getElementById('qPointTag').textContent = q.point;
+    document.getElementById('qStem').innerHTML = renderRichText(q.q);
+
+    const readBtn = document.getElementById('btnReadQ');
+    if (q.noTtsQ) {
+      readBtn.style.display = 'none';
+    } else {
+      readBtn.style.display = '';
+      if (store.autoTts) speakZh(q.q);
+    }
+
+    const optGrid = document.getElementById('qOptions');
+    const maxOptLen = Math.max(...q.displayOpts.map(s => s.length));
+    optGrid.className = 'options-grid' + (maxOptLen > 14 ? ' single-col' : '');
+    optGrid.innerHTML = '';
+
+    q.displayOpts.forEach((optText, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn';
+      btn.dataset.idx = String(i);
+      btn.innerHTML = `<span class="opt-key">${i + 1}</span><span>${renderRichText(optText)}</span>`;
+      btn.addEventListener('click', () => submitAnswer(i));
+      optGrid.appendChild(btn);
+    });
+
+    const fb = document.getElementById('feedbackBox');
+    fb.className = 'feedback-box';
+    document.getElementById('quizModal').classList.add('open');
+
+    // Gentle optional timer
+    const timerWrap = document.getElementById('timerWrap');
+    const timerFill = document.getElementById('timerFill');
+    clearTimer();
+    if (store.timerOn) {
+      timerWrap.style.display = '';
+      timerRemain = 25;
+      timerFill.style.width = '100%';
+      timerHandle = setInterval(() => {
+        timerRemain -= 0.25;
+        const pct = Math.max(0, (timerRemain / 25) * 100);
+        timerFill.style.width = pct + '%';
+        if (timerRemain <= 0) clearTimer();
+      }, 250);
+    } else {
+      timerWrap.style.display = 'none';
+    }
+  }
+
+  function submitAnswer(choiceIdx) {
+    if (activeBottleIdx === null || !game) return;
+    const bottle = game.bottles[activeBottleIdx];
+    if (bottle.state !== 'closed') return;
+    clearTimer();
+    stopSpeak();
+
+    const q = bottle.q;
+    const isCorrect = choiceIdx === q.displayAns;
+    const curPlayer = game.players[game.turn];
+
+    bottle.answeredCorrect = isCorrect;
+    bottle.pickedText = q.displayOpts[choiceIdx];
+    game.opened += 1;
+
+    // Lock option buttons & mark colors
+    document.querySelectorAll('#qOptions .opt-btn').forEach((btn, i) => {
+      btn.disabled = true;
+      if (i === q.displayAns) btn.classList.add('correct');
+      else if (i === choiceIdx && !isCorrect) btn.classList.add('wrong');
+    });
+
+    const fb = document.getElementById('feedbackBox');
+    const fbTitle = document.getElementById('fbTitle');
+    const fbExp = document.getElementById('fbExp');
+
+    if (isCorrect) {
+      game.correctCount += 1;
+      store.mastered[q.id] = Date.now();
+      if (store.wrongMap[q.id]) store.wrongMap[q.id].resolved = true;
+
+      const healed = curPlayer.hp < 3;
+      if (healed) curPlayer.hp += 1;
+
+      if (bottle.isPoison) {
+        bottle.state = 'detox';
+        game.detoxCount += 1;
+        SFX.detox();
+        fb.className = 'feedback-box show detox';
+        fbTitle.textContent = `✨ 太牛了！这瓶本来是毒药，被你成功解毒！${healed ? '（回血 +1 ❤️）' : ''}`;
+      } else {
+        bottle.state = 'sweet';
+        SFX.sweet();
+        fb.className = 'feedback-box show sweet';
+        fbTitle.textContent = `🍬 答对啦！这瓶药水甜甜的！${healed ? '（回血 +1 ❤️）' : ''}`;
+      }
+      fbExp.innerHTML = `<strong>解析：</strong>${renderRichText(q.exp)}`;
+    } else {
+      // Record mistake
+      const prev = store.wrongMap[q.id] || { count: 0 };
+      store.wrongMap[q.id] = {
+        count: prev.count + 1,
+        lastWrongOpt: q.displayOpts[choiceIdx],
+        lastAt: Date.now(),
+        resolved: false
+      };
+      delete store.mastered[q.id];
+      game.wrongItems.push({ q, picked: q.displayOpts[choiceIdx], right: q.displayOpts[q.displayAns] });
+
+      if (bottle.isPoison) {
+        bottle.state = 'poison';
+        if (curPlayer.hp > 0) curPlayer.hp -= 1;
+        SFX.poison();
+        fb.className = 'feedback-box show poison';
+        const hpTip = curPlayer.hp === 0 ? '血空了也不淘汰，答对下一题马上回血！' : '别怕，答对下一题就能回血！';
+        fbTitle.textContent = `☠️ 哎呀，正好踩到毒药瓶！掉 1 滴血（${hpTip}）`;
+      } else {
+        bottle.state = 'safe';
+        SFX.safeMiss();
+        fb.className = 'feedback-box show safe';
+        fbTitle.textContent = '😅 虚惊一场！这瓶没毒，平安喝下（不掉血）';
+      }
+      fbExp.innerHTML = `<strong>正确答案：</strong>${renderRichText(q.displayOpts[q.displayAns])}<br /><strong>一句话记住：</strong>${renderRichText(q.exp)}`;
+    }
+
+    saveState();
+    const isLast = game.opened >= game.bottles.length;
+    document.getElementById('btnNextBottle').textContent = isLast ? '查看本局收获 🎉 (Enter)' : '继续下一瓶 (Enter)';
+  }
+
+  function closeModalAndContinue() {
+    if (activeBottleIdx === null || !game) return;
+    if (game.bottles[activeBottleIdx].state === 'closed') return;
+    stopSpeak();
+    document.getElementById('quizModal').classList.remove('open');
+    activeBottleIdx = null;
+
+    if (game.opened >= game.bottles.length) {
+      finishRound();
+    } else {
+      if (game.players.length === 2) game.turn = (game.turn + 1) % 2;
+      renderGameBoard();
+    }
+  }
+
+  function finishRound() {
+    SFX.finish();
+    store.totalRounds = (store.totalRounds || 0) + 1;
+    saveState();
+
+    document.getElementById('sumCorrect').textContent = String(game.correctCount);
+    document.getElementById('sumDetox').textContent = String(game.detoxCount);
+    document.getElementById('sumWrong').textContent = String(game.wrongItems.length);
+
+    const heading = game.wrongItems.length === 0
+      ? '哇！全对通关，一滴血都没白掉！'
+      : `这一局收官啦！成功解掉 ${game.detoxCount} 瓶毒药`;
+    document.getElementById('summaryHeading').textContent = heading;
+
+    const wrongWrap = document.getElementById('summaryWrongWrap');
+    const wrongList = document.getElementById('summaryWrongList');
+    const retryBtn = document.getElementById('btnRetryWrong');
+
+    if (game.wrongItems.length > 0) {
+      wrongWrap.style.display = '';
+      retryBtn.style.display = '';
+      wrongList.innerHTML = game.wrongItems.map(item => `
+        <div class="review-item">
+          <div style="font-size:12px; color:var(--ink-muted); font-weight:700; margin-bottom:4px;">${item.q.point}</div>
+          <div style="font-weight:800; font-size:15px; margin-bottom:6px;">${renderRichText(item.q.q)}</div>
+          <div class="chat-ans-row">
+            <span class="chat-wrong">刚才选了：${renderRichText(item.picked)}</span>
+            <span class="chat-right">正确答案：${renderRichText(item.right)}</span>
+          </div>
+          <div class="chat-tip">${renderRichText(item.q.exp)}</div>
+        </div>
+      `).join('');
+    } else {
+      wrongWrap.style.display = 'none';
+      retryBtn.style.display = 'none';
+    }
+
+    showView('viewSummary');
+  }
+
+  // --- Parent Dashboard ---
+  function renderParentDashboard() {
+    const allQ = getAllQuestions();
+    const byId = Object.fromEntries(allQ.map(q => [q.id, q]));
+
+    // 1. Tonight's top 3 wrong questions
+    const unresolved = Object.entries(store.wrongMap)
+      .filter(([id, info]) => info && !info.resolved && byId[id])
+      .sort((a, b) => (b[1].count - a[1].count) || (b[1].lastAt - a[1].lastAt));
+
+    const top3 = unresolved.slice(0, 3);
+    const chatBox = document.getElementById('ptabChat');
+
+    if (!top3.length) {
+      chatBox.innerHTML = `
+        <div class="chat-card" style="text-align:center;">
+          <div style="font-size:38px; margin-bottom:8px;">🌟</div>
+          <h3 style="margin:0 0 6px;">今晚没有积压错题！</h3>
+          <p style="margin:0; font-size:14px; color:var(--ink-muted);">孩子目前答完的题目全都过关了，可以鼓励她开一局新单元继续探险。</p>
+        </div>
+      `;
+    } else {
+      chatBox.innerHTML = `
+        <div class="chat-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+            <div>
+              <h3 style="margin:0 0 4px; font-size:20px;">💬 今晚就聊这 ${top3.length} 题</h3>
+              <p style="margin:0; font-size:13.5px; color:var(--ink-muted);">别问“答对了几题”，念一道让她说说思路，聊完点「只考错题再来一局」趁热巩固。</p>
+            </div>
+            <button class="btn-warm" id="btnParentRetryWrong" type="button" style="font-size:14px; padding:10px 18px;">🧪 只考这批错题开一局</button>
+          </div>
+          ${top3.map(([id, info], idx) => {
+            const q = byId[id];
+            return `
+              <div class="chat-item">
+                <div class="chat-item-head">
+                  <span class="tag-chip">${idx + 1}. ${q.point}（错 ${info.count} 次）</span>
+                  <div style="display:flex; gap:8px;">
+                    <button class="icon-btn" data-speak-id="${id}" type="button" style="font-size:12px; padding:5px 10px;">🔊 朗读</button>
+                    <button class="icon-btn" data-resolve-id="${id}" type="button" style="font-size:12px; padding:5px 10px;">✅ 已聊明白</button>
+                  </div>
+                </div>
+                <div class="chat-q">${renderRichText(q.q)}</div>
+                <div class="chat-ans-row">
+                  <span class="chat-wrong">孩子选了：${renderRichText(info.lastWrongOpt || '')}</span>
+                  <span class="chat-right">正确答案：${renderRichText(q.opts[q.ans])}</span>
+                </div>
+                <div class="chat-tip"><strong>家长一句话引导：</strong>${renderRichText(q.exp)}</div>
+              </div>
+            `;
+          }).join('')}
+          ${unresolved.length > 3 ? `<p style="margin:12px 0 0; font-size:13px; color:var(--ink-muted);">小本本共有 ${unresolved.length} 道待攻克错题，上面优先挑出最值得今晚聊的 3 道。</p>` : ''}
+        </div>
+      `;
+
+      const retryBtn = document.getElementById('btnParentRetryWrong');
+      if (retryBtn) {
+        retryBtn.addEventListener('click', () => {
+          const pool = unresolved.map(([id]) => byId[id]);
+          startRound(pool, '小本本错题专攻局');
+        });
+      }
+      chatBox.querySelectorAll('[data-resolve-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-resolve-id');
+          if (store.wrongMap[id]) store.wrongMap[id].resolved = true;
+          saveState();
+          renderParentDashboard();
+        });
+      });
+      chatBox.querySelectorAll('[data-speak-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const q = byId[btn.getAttribute('data-speak-id')];
+          if (q) speakZh(q.q + '。正确答案是：' + q.opts[q.ans] + '。' + q.exp);
+        });
+      });
+    }
+
+    // 2. Unit Progress & Weak Categories
+    const progBox = document.getElementById('ptabProgress');
+    const typeErrors = {};
+    unresolved.forEach(([id, info]) => {
+      const t = byId[id].type || '其他';
+      typeErrors[t] = (typeErrors[t] || 0) + info.count;
+    });
+    const weakEntries = Object.entries(typeErrors).sort((a, b) => b[1] - a[1]);
+
+    const unitRows = UNITS.filter(u => !u.special && !u.wrongCard).map(u => {
+      const uq = allQ.filter(q => q.unit === u.id);
+      const m = uq.filter(q => store.mastered[q.id]).length;
+      const w = uq.filter(q => store.wrongMap[q.id] && !store.wrongMap[q.id].resolved).length;
+      const pct = uq.length ? Math.round((m / uq.length) * 100) : 0;
+      return `
+        <div class="chat-item" style="margin-top:10px;">
+          <div class="chat-item-head">
+            <strong>${u.badge} · ${u.title}</strong>
+            <span style="font-size:13px; color:var(--ink-muted);">已掌握 ${m}/${uq.length}（${pct}%）${w ? ` · 待巩固 ${w} 题` : ''}</span>
+          </div>
+          <div class="mini-bar"><span style="width:${pct}%"></span></div>
+        </div>
+      `;
+    }).join('');
+
+    progBox.innerHTML = `
+      <div style="margin-bottom:14px;">
+        <strong>薄弱题型雷达：</strong>
+        <div class="weak-tags">
+          ${weakEntries.length
+            ? weakEntries.map(([t, c]) => `<span class="weak-pill">${t}（待巩固 ${c} 次）</span>`).join('')
+            : '<span style="font-size:14px; color:var(--ink-muted);">暂无明显薄弱项，继续保持！</span>'}
+        </div>
+      </div>
+      <div style="font-size:13px; color:var(--ink-muted); margin-bottom:8px;">
+        累计完成 ${store.totalRounds} 局 · 题库总计 ${allQ.length} 题（含家长导入 ${store.customQuestions.length} 题）
+      </div>
+      ${unitRows}
+    `;
+  }
+
+  // --- Wire Events ---
+  function initHeroPotions() {
+    const box = document.getElementById('heroPotions');
+    box.innerHTML = [0, 2, 4].map(i => `<div class="hero-potion-float">${potionSvg(i, 'closed')}</div>`).join('');
+  }
+
+  function updateSoundBtn() {
+    document.getElementById('btnSoundToggle').textContent = store.soundOn ? '🔊 音效：开' : '🔇 音效：关';
+  }
+
+  document.getElementById('btnHomeBrand').addEventListener('click', () => showView('viewStart'));
+  document.getElementById('btnStartMain').addEventListener('click', () => showView('viewSetup'));
+  document.getElementById('btnBackHome').addEventListener('click', () => showView('viewStart'));
+  document.getElementById('btnSetupTop').addEventListener('click', () => showView('viewSetup'));
+  document.getElementById('btnQuitRound').addEventListener('click', () => showView('viewSetup'));
+  document.getElementById('btnSummarySetup').addEventListener('click', () => showView('viewSetup'));
+
+  document.getElementById('btnSoundToggle').addEventListener('click', () => {
+    store.soundOn = !store.soundOn;
+    saveState();
+    updateSoundBtn();
+  });
+
+  function openParentFrom(currentId) {
+    lastViewBeforeParent = currentId;
+    showView('viewParent');
+  }
+
+  document.getElementById('btnStartParent').addEventListener('click', () => openParentFrom('viewStart'));
+  document.getElementById('btnParentTop').addEventListener('click', () => {
+    const active = document.querySelector('.view.active');
+    if (active && active.id !== 'viewParent') lastViewBeforeParent = active.id;
+    showView('viewParent');
+  });
+  document.getElementById('btnSummaryParent').addEventListener('click', () => openParentFrom('viewSummary'));
+  document.getElementById('btnCloseParent').addEventListener('click', () => showView(lastViewBeforeParent || 'viewStart'));
+
+  document.querySelectorAll('#playerChoices .pill-choice').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#playerChoices .pill-choice').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      config.players = Number(btn.dataset.players);
+    });
+  });
+
+  document.querySelectorAll('#bottleChoices .pill-choice').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#bottleChoices .pill-choice').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      config.bottles = Number(btn.dataset.bottles);
+      config.poisons = Number(btn.dataset.poisons);
+    });
+  });
+
+  const chkTimer = document.getElementById('chkTimer');
+  const chkAutoTts = document.getElementById('chkAutoTts');
+  chkTimer.checked = store.timerOn;
+  chkAutoTts.checked = store.autoTts;
+  chkTimer.addEventListener('change', () => { store.timerOn = chkTimer.checked; saveState(); });
+  chkAutoTts.addEventListener('change', () => { store.autoTts = chkAutoTts.checked; saveState(); });
+
+  document.getElementById('btnLaunchGame').addEventListener('click', () => startRound());
+  document.getElementById('btnNextRound').addEventListener('click', () => startRound());
+  document.getElementById('btnRetryWrong').addEventListener('click', () => {
+    if (game && game.wrongItems.length) {
+      startRound(game.wrongItems.map(x => x.q), '本局错题复仇战');
+    }
+  });
+
+  document.getElementById('btnReadQ').addEventListener('click', () => {
+    if (activeBottleIdx !== null && game) speakZh(game.bottles[activeBottleIdx].q.q);
+  });
+  document.getElementById('btnReadExp').addEventListener('click', () => {
+    if (activeBottleIdx !== null && game) {
+      const q = game.bottles[activeBottleIdx].q;
+      speakZh('正确答案是：' + q.displayOpts[q.displayAns] + '。' + q.exp);
+    }
+  });
+  document.getElementById('btnNextBottle').addEventListener('click', closeModalAndContinue);
+
+  // Parent tabs
+  document.querySelectorAll('[data-ptab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-ptab]').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      const tab = btn.dataset.ptab;
+      document.getElementById('ptabChat').style.display = tab === 'chat' ? '' : 'none';
+      document.getElementById('ptabProgress').style.display = tab === 'progress' ? '' : 'none';
+      document.getElementById('ptabImport').style.display = tab === 'import' ? '' : 'none';
+    });
+  });
+
+  // Import custom exam questions
+  document.getElementById('btnDoImport').addEventListener('click', () => {
+    const raw = document.getElementById('importJsonBox').value.trim();
+    const msg = document.getElementById('importMsg');
+    if (!raw) { msg.textContent = '请先粘贴题库 JSON 内容'; msg.style.color = 'var(--poison)'; return; }
+    try {
+      const parsed = JSON.parse(raw);
+      const list = Array.isArray(parsed) ? parsed : [parsed];
+      let added = 0;
+      list.forEach((item, idx) => {
+        if (!item.q || !Array.isArray(item.opts) || item.opts.length !== 4 || ![0, 1, 2, 3].includes(item.ans)) {
+          throw new Error(`第 ${idx + 1} 题缺少必填字段 q/opts(4项)/ans(0-3)`);
+        }
+        store.customQuestions.push({
+          id: item.id || ('custom-' + Date.now() + '-' + idx),
+          unit: item.unit || 'u1',
+          type: item.type || '试卷错题',
+          point: item.point || '期末卷扩充',
+          q: item.q,
+          opts: item.opts,
+          ans: item.ans,
+          exp: item.exp || '结合课本知识点再复习一遍哦。',
+          noTtsQ: !!item.noTtsQ
+        });
+        added++;
+      });
+      saveState();
+      document.getElementById('importJsonBox').value = '';
+      msg.textContent = `✅ 成功导入 ${added} 道新题！已永久存入本机题库。`;
+      msg.style.color = 'var(--sweet)';
+      renderParentDashboard();
+    } catch (err) {
+      msg.textContent = '❌ 导入失败：' + err.message;
+      msg.style.color = 'var(--poison)';
+    }
+  });
+
+  document.getElementById('btnExportProgress').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(store, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '女巫的毒药-五上语文学习记录.json';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  document.getElementById('btnImportProgress').addEventListener('click', () => {
+    document.getElementById('fileImportProgress').click();
+  });
+
+  document.getElementById('fileImportProgress').addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    const msg = document.getElementById('importMsg');
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(String(reader.result || '{}'));
+        if (typeof data !== 'object' || !data) throw new Error('文件格式不对');
+        store.mastered = Object.assign({}, store.mastered, data.mastered || {});
+        store.wrongMap = Object.assign({}, store.wrongMap, data.wrongMap || {});
+        if (Array.isArray(data.customQuestions)) {
+          const existingIds = new Set(store.customQuestions.map(q => q.id));
+          data.customQuestions.forEach(q => { if (q && q.id && !existingIds.has(q.id)) store.customQuestions.push(q); });
+        }
+        store.totalRounds = Math.max(store.totalRounds || 0, data.totalRounds || 0);
+        saveState();
+        renderParentDashboard();
+        msg.textContent = '✅ 学习记录与错题本已恢复合并！';
+        msg.style.color = 'var(--sweet)';
+      } catch (err) {
+        msg.textContent = '❌ 恢复失败：' + err.message;
+        msg.style.color = 'var(--poison)';
+      }
+      e.target.value = '';
+    };
+    reader.readAsText(file, 'utf-8');
+  });
+
+  document.getElementById('btnResetProgress').addEventListener('click', () => {
+    if (confirm('确定清空所有已掌握进度和错题记录吗？（导入的自定义题目会保留）')) {
+      store.mastered = {};
+      store.wrongMap = {};
+      store.totalRounds = 0;
+      saveState();
+      renderParentDashboard();
+    }
+  });
+
+  // Keyboard shortcuts: 1-4 select option, Enter next
+  window.addEventListener('keydown', (e) => {
+    const modalOpen = document.getElementById('quizModal').classList.contains('open');
+    if (!modalOpen || activeBottleIdx === null || !game) return;
+    const bottle = game.bottles[activeBottleIdx];
+    if (bottle.state === 'closed') {
+      if (['1', '2', '3', '4'].includes(e.key)) {
+        e.preventDefault();
+        submitAnswer(Number(e.key) - 1);
+      }
+    } else if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      closeModalAndContinue();
+    }
+  });
+
+  initHeroPotions();
+  updateSoundBtn();
+})();
+</script>
+  <script>
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
